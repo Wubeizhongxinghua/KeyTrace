@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "琴迹";
+"CFBundleName" = "琴迹";
+"琴迹存档" = "琴迹存档";
+"琴迹练习数据" = "琴迹练习数据";
+"NSMicrophoneUsageDescription" = "开启麦克风并开始录音后，琴迹会录制系统默认输入设备的声音并保存在本机。";
+"NSBluetoothAlwaysUsageDescription" = "在蓝牙 MIDI 配置窗口查找和连接钢琴。";

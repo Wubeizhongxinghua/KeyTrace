@@ -1,0 +1,12 @@
+.build/
+*.app/
+Preview/
+dist/
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.keytrace
+*.mid
+*.m4a
+*.keytrace-*
+PLAN.md

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>KeyTrace</string>
+<key>CFBundleIdentifier</key><string>local.keytrace.PianoPractice</string>
+<key>CFBundleDisplayName</key><string>琴迹</string>
+<key>CFBundleName</key><string>琴迹</string>
+<key>CFBundleShortVersionString</key><string>1.3.0</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleDocumentTypes</key><array><dict>
+    <key>CFBundleTypeName</key><string>琴迹存档</string>
+    <key>CFBundleTypeRole</key><string>Editor</string>
+    <key>LSHandlerRank</key><string>Owner</string>
+    <key>LSItemContentTypes</key><array><string>local.keytrace.practice-data</string></array>
+    <key>CFBundleTypeIconFile</key><string>AppIcon</string>
+</dict></array>
+<key>UTExportedTypeDeclarations</key><array><dict>
+    <key>UTTypeIdentifier</key><string>local.keytrace.practice-data</string>
+    <key>UTTypeDescription</key><string>琴迹练习数据</string>
+    <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+    <key>UTTypeTagSpecification</key><dict>
+        <key>public.filename-extension</key><array><string>keytrace</string></array>
+    </dict>
+</dict></array>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string></array>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+<key>NSMicrophoneUsageDescription</key><string>点击开始录音且开启「同时录麦克风」时，录制现场琴声并保存在本机。</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>在蓝牙 MIDI 配置窗口查找和连接钢琴。</string>
+</dict></plist>

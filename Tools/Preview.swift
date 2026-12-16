@@ -1,0 +1,70 @@
+import AppKit
+import SwiftUI
+@main struct Preview {
+    @MainActor static func main() throws {
+        UIStrings.english=CommandLine.arguments.contains("--en")
+        let folder=UIStrings.english ? "Preview/en/":"Preview/"
+        try FileManager.default.createDirectory(atPath:folder,withIntermediateDirectories:true)
+        let app=NSApplication.shared
+        app.setActivationPolicy(.prohibited)
+        app.appearance=NSAppearance(named:.aqua)
+        let base=FileManager.default.temporaryDirectory.appendingPathComponent("KeyTracePreview-"+UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at:base) }
+        let session=Session(directory:base.appendingPathComponent(tr("我的练习","My Practice")),isolated:true)
+        let window=NSWindow(contentRect:NSRect(x:0,y:0,width:1170,height:1060),styleMask:[.borderless],backing:.buffered,defer:false)
+        let view=NSHostingView(rootView:LocalizedRoot(s:session))
+        view.sizingOptions=[]
+        window.contentView=view
+        window.setFrameOrigin(NSPoint(x:-4000,y:0))
+        window.orderFrontRegardless()
+        func capture(_ name:String,_ w:Int,_ h:Int) throws {
+            window.setContentSize(NSSize(width:w,height:h))
+            RunLoop.main.run(until:Date().addingTimeInterval(0.42))
+            view.layoutSubtreeIfNeeded()
+            view.displayIfNeeded()
+            let rect=view.bounds
+            let rep=view.bitmapImageRepForCachingDisplay(in:rect)!
+            view.cacheDisplay(in:rect,to:rep)
+            let image=rep.representation(using:.png,properties:[:])!
+            try image.write(to:URL(fileURLWithPath:folder+name+".png"))
+            print(name,rect,image.count)
+        }
+        try capture("Empty",1060,788)
+        session.showDemo=true
+        try capture("Overview",1170,1060)
+        try capture("Small",935,580)
+        session.heatMode=1
+        try capture("Velocity",1170,1060)
+        session.open(Example.take)
+        session.transport.seek(6.32)
+        try capture("Studio",1170,790)
+        try capture("Compact",935,580)
+        session.goLive()
+        try capture("Live",935,580)
+        session.setTempo(TempoConfig(subdivision:2,reference:126))
+        let origin=Timebase.now-9.78
+        for var event in Example.events where event.time<=9.78 {
+            event.time += origin
+            session.receive(event,physical:false)
+        }
+        try capture("Performing",1170,790)
+        session.startRecording()
+        for var event in Example.events {
+            event.time += session.recordStart
+            session.receive(event,physical:false)
+        }
+        session.stopRecording()
+        if let take=session.review { session.rename(take,title:tr("浮光 · 模拟录音","Glimmer · Sample")) }
+        session.page = .library
+        try capture("Library",1060,680)
+        let panel=EffectPanel(style:.constant(0),strength:.constant(0.8))
+        let fx=ImageRenderer(content:panel)
+        fx.scale=2
+        if let cg=fx.cgImage {
+            let image=NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])!
+            try image.write(to:URL(fileURLWithPath:folder+"Effects.png"))
+        } else { preconditionFailure("Missing effects") }
+        session.shutdown()
+        window.orderOut(nil)
+    }
+}

@@ -1,0 +1,6 @@
+"CFBundleDisplayName" = "KeyTrace";
+"CFBundleName" = "KeyTrace";
+"琴迹存档" = "KeyTrace Archive";
+"琴迹练习数据" = "KeyTrace Practice Data";
+"NSMicrophoneUsageDescription" = "KeyTrace records the default audio input locally when you enable microphone capture and start recording.";
+"NSBluetoothAlwaysUsageDescription" = "Discover and connect to your piano in Bluetooth MIDI Setup.";
