@@ -15,13 +15,13 @@ The GIFs show native KeyTrace views driven by simulated events and practice data
 
 ## Get started
 
-**v1.3.0** runs on macOS 15 or later. The universal app includes Apple silicon (`arm64`) and Intel (`x86_64`) builds. Runtime testing was on Apple silicon. The app has a local ad hoc signature and has not been notarized by Apple. macOS may block launch. You can also [build from source](#build-and-test).
+**v1.3.1** runs on macOS 15 or later. The universal app includes Apple silicon (`arm64`) and Intel (`x86_64`) builds. Runtime testing was on Apple silicon. The app has a local ad hoc signature and has not been notarized by Apple. macOS may block launch. You can also [build from source](#build-and-test).
 
 1. Unzip the download, move `KeyTrace.app` to Applications and open it. The first launch uses Simplified Chinese if the preferred system language is Chinese, and English otherwise. The top-right globe and the **语言 / Language** menu both switch languages immediately and remember your choice.
 2. Connect a USB MIDI keyboard or open **Connect MIDI → Bluetooth MIDI Setup** (⌘B) to pair a piano. KeyTrace automatically selects an available **FP-40 MIDI** port. Pairing **FP-40 Audio** alone supplies no key data. Select other keyboards manually from the input list.
 3. Look for a green dot and the port name. Play a chord and check **Overview**. The input menu also lets you rescan or pause reception. Choose the port again to resume.
 
-![Switching languages, selecting a MIDI input and changing the pause limit](Docs/en/setup.gif)
+![Switching languages, opening the MIDI input menu and changing the pause limit](Docs/en/setup.gif)
 
 **Tracking starts with your first note.** Recording is optional. Close the window to keep tracking in the background and click the Dock icon to return. Closing, quitting or putting the Mac to sleep stops and saves an active recording. Tracking requires the app to be running, the Mac awake and a MIDI source connected.
 
@@ -36,6 +36,14 @@ The [seven hand-programmed MIDI arrangements](Examples/README.md) include Bach�
 In **Library**, open a take marked **MIDI + Audio** to compare MIDI playback with a synthesized M4A. In **Overview**, choose **All time** to explore the simulated history.
 
 > **The sample archive is writable.** Before practicing, use the folder menu at the top left to switch back to your own archive.
+
+## Resize the window
+
+The window can shrink to a **540 × 460 pt** content area. At narrow widths the toolbar shows icons. Use ⌘1, ⌘2 and ⌘3 to switch between Overview, Studio and Library.
+
+![The same window showing the calendar, Winter Wind playback and the recording library at different sizes](Docs/en/resize.gif)
+
+Each day stays square. When a single row of weeks would be too tight, the calendar wraps at the week containing July 1. Studio keeps playback and recording controls at the bottom. Library moves the recording details below each title.
 
 ## Explore your practice
 
@@ -128,6 +136,7 @@ Use macOS 15+ with Xcode or Command Line Tools providing Swift and the macOS 15 
 ./test.sh               # Swift tests
 ./sample.sh --verify    # Check the bundled archive on a temporary copy
 ./preview.sh            # Render both languages into Preview/
+./preview.sh --sizes    # Preview compact and wide layouts in both languages
 ./demo.sh               # Generate README GIFs with ffmpeg and ffprobe
 ./release.sh            # Package ZIPs and SHA256SUMS.txt in dist/
 ```

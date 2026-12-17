@@ -16,7 +16,7 @@ struct KeyMeasure {
         HStack(spacing:6) {
             Text(velocity ? "1" : "0")
             LinearGradient(colors:(0...4).map { Ink.level(Double($0)/4,velocity:velocity) },startPoint:.leading,endPoint:.trailing)
-                .frame(width:84,height:9).clipShape(Capsule())
+                .frame(minWidth:36,idealWidth:84,maxWidth:84).frame(height:9).clipShape(Capsule())
             Text(velocity ? tr("\(maximum) 力度", "\(maximum)") : tr("\(maximum) 次", "\(maximum) \(maximum == 1 ? "note" : "notes")"))
         }.captionInk(11)
     }
@@ -27,17 +27,22 @@ struct KeyChart:View {
     @Binding var hover:Int?
     @Binding var pinned:Int?
     var pitch:Int? { hover ?? pinned }
-    func find(_ p:CGPoint,_ size:CGSize)->Int? {
+    private func keyboard(_ size:CGSize) -> (RollLayout, CGFloat, Bool) {
         let layout = RollLayout(size:CGSize(width:size.width,height:307))
-        let y = p.y - (size.height-layout.height)
-        if y >= 0 { return layout.pitch(at:CGPoint(x:p.x,y:y)) }
+        let labelsBelow = layout.unit < 17
+        return (layout,size.height-layout.height-(labelsBelow ? 18 : 0),labelsBelow)
+    }
+    func find(_ p:CGPoint,_ size:CGSize)->Int? {
+        let (layout,top,_) = keyboard(size)
+        let y = p.y - top
+        if y >= 0 { return layout.pitch(at:CGPoint(x:p.x,y:min(y,layout.height-0.5))) }
         return (21...108).min { abs(layout.key($0).midX-p.x)<abs(layout.key($1).midX-p.x) }
     }
     var body:some View {
         GeometryReader { geo in
             Canvas { g,size in
-                let layout = RollLayout(size:CGSize(width:size.width,height:307))
-                let top = size.height-layout.height, base = top-7
+                let (layout,top,labelsBelow) = keyboard(size)
+                let base = top-7
                 for j in [0,1,2] {
                     let y = base - (base-2)*CGFloat(j)/2
                     g.box(CGRect(x:0,y:y,width:size.width,height:0.65),Ink.line)
@@ -62,7 +67,9 @@ struct KeyChart:View {
                         g.stroke(path,with:.color(Color(rgb:0xDC8542)),lineWidth:2.3)
                     }
                     if i%12==0 || i==21 {
-                        g.label(Format.pitch(i),at:CGPoint(x:key.midX,y:rect.maxY-12),size:10,color:m.level(i)>0.5 ? .white:Ink.body,weight:.medium)
+                        let x = labelsBelow ? min(size.width-7,max(i == 24 ? 24 : 7,key.midX)) : key.midX
+                        let y = labelsBelow ? size.height-7 : rect.maxY-12
+                        g.label(Format.pitch(i),at:CGPoint(x:x,y:y),size:10,color:!labelsBelow && m.level(i)>0.5 ? .white:Ink.body,weight:.medium)
                     }
                 }
             }.contentShape(Rectangle())
@@ -80,6 +87,7 @@ struct OctaveMatrix:View {
     @Binding var hover:Int?
     @Binding var pinned:Int?
     func find(_ p:CGPoint, _ size:CGSize)->Int? {
+        guard size.width>30,size.height>19 else { return nil }
         let col = Int(floor((p.x-30)/((size.width-30)/12))), row = Int(floor((p.y-19)/((size.height-19)/9)))
         let i = (row+1)*12+col
         guard col>=0,col<12,(21...108).contains(i) else { return nil }
@@ -123,6 +131,7 @@ struct VelocityChart:View {
         let bins = (0..<16).map { i in stats.histogram[(8*i)...(8*i+7)].reduce(0,+) }
         let top = max(1,bins.max() ?? 1)
         let active = hover ?? pinned
+        let x0 = max(48,CGFloat(String(top).count)*6.5+8)
         VStack(alignment:.leading,spacing:10) {
             HStack {
                 PanelTitle(tr("力度分布", "Velocity distribution"))
@@ -130,10 +139,11 @@ struct VelocityChart:View {
                 if let i = active {
                     Text(tr("力度 \(max(1,i*8))–\(i*8+7)  ·  \(bins[i].formatted()) 次", "\(max(1,i*8))–\(i*8+7)  ·  \(bins[i].formatted()) \(bins[i] == 1 ? "note" : "notes")")).digits(12).foregroundStyle(Ink.rose)
                 } else { Text("MIDI  1–127").captionInk() }
-            }.lineLimit(1).minimumScaleFactor(0.8).frame(height:25)
+            }.lineLimit(1).minimumScaleFactor(0.8).frame(minHeight:25)
             GeometryReader { geo in
                 Canvas { g,size in
-                    let x0:CGFloat=48, w=(size.width-x0)/16, h=size.height-38
+                    let w=(size.width-x0)/16, h=size.height-38
+                    guard w>3.2 else { return }
                     for j in 0...2 {
                         let y = 12+h*CGFloat(2-j)/2
                         g.box(CGRect(x:x0,y:y,width:size.width-x0,height:0.7),Ink.line)
@@ -160,9 +170,12 @@ struct VelocityChart:View {
                         g.stroke(path,with:.color(Ink.title),style:StrokeStyle(lineWidth:1.3,dash:[3,3]))
                     }
                 }.contentShape(Rectangle()).onContinuousHover { phase in
-                    if case .active(let p) = phase, p.x>=48 { hover=min(15,Int((p.x-48)/(geo.size.width-48)*16)) } else { hover=nil }
+                    if case .active(let p) = phase, p.x>=x0,geo.size.width>x0 {
+                        hover=min(15,Int((p.x-x0)/(geo.size.width-x0)*16))
+                    } else { hover=nil }
                 }.onTapGesture { p in
-                    let i=max(0,min(15,Int((p.x-48)/(geo.size.width-48)*16)))
+                    guard p.x>=x0,geo.size.width>x0 else { return }
+                    let i=min(15,Int((p.x-x0)/(geo.size.width-x0)*16))
                     pinned=pinned==i ? nil:i
                 }
             }.frame(height:164)

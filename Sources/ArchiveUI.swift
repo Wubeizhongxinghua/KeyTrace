@@ -66,7 +66,7 @@ struct ArchivePicker:View {
             }
             if let file=s.archiveFile {
                 Text(path(file)).font(.system(size:12)).foregroundStyle(Ink.sub)
-                    .textSelection(.enabled).fixedSize(horizontal:false,vertical:true)
+                    .textSelection(.enabled).lineLimit(3).truncationMode(.middle).help(path(file))
                 Button(tr("在访达中显示", "Show in Finder")) { perform(s.showArchiveInFinder) }.buttonStyle(.plain).foregroundStyle(Ink.teal)
             }
             Divider()
@@ -82,14 +82,18 @@ struct ArchivePicker:View {
             if !other.isEmpty {
                 Divider()
                 Text(tr("最近打开", "Recent archives")).captionInk()
-                ForEach(other,id:\.path) { file in
-                    Button { perform { _ = s.loadFile(file) } } label:{
-                        VStack(alignment:.leading,spacing:2) {
-                            Text(file.deletingLastPathComponent().lastPathComponent).fontWeight(.medium)
-                            Text(path(file)).captionInk(11)
-                        }.lineLimit(1).truncationMode(.middle).frame(maxWidth:.infinity,alignment:.leading).contentShape(Rectangle())
-                    }.buttonStyle(.plain).disabled(!s.canSwitchArchive).help(file.path)
-                }
+                ScrollView {
+                    VStack(alignment:.leading,spacing:8) {
+                        ForEach(other,id:\.path) { file in
+                            Button { perform { _ = s.loadFile(file) } } label:{
+                                VStack(alignment:.leading,spacing:2) {
+                                    Text(file.deletingLastPathComponent().lastPathComponent).fontWeight(.medium)
+                                    Text(path(file)).captionInk(11)
+                                }.lineLimit(1).truncationMode(.middle).frame(maxWidth:.infinity,alignment:.leading).contentShape(Rectangle())
+                            }.buttonStyle(.plain).disabled(!s.canSwitchArchive).help(file.path)
+                        }
+                    }
+                }.frame(height:min(174,CGFloat(other.count)*42))
             }
         }.padding(18).frame(width:326)
     }

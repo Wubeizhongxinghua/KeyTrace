@@ -32,6 +32,17 @@ enum Ink {
         return Color(.sRGB,red:ch(16),green:ch(8),blue:ch(0))
     }
 }
+struct OverviewLayout {
+    static let maximumWidth:CGFloat=1520
+    let inset:CGFloat
+    let contentWidth:CGFloat
+
+    init(width:CGFloat) {
+        // Avoid pushing the calendar back to two bands as the window grows.
+        inset=min(28,max(14,(width-620)/5))
+        contentWidth=min(width,Self.maximumWidth)-2*inset
+    }
+}
 extension View {
     func sheetPanel(pad:CGFloat = 20) -> some View {
         padding(pad).background(.white,in:RoundedRectangle(cornerRadius:16))

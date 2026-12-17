@@ -55,6 +55,8 @@ import SwiftUI
                 .background(Color(rgb:0x102F36))
         }.frame(width:CGFloat(width),height:CGFloat(height))
             .foregroundStyle(Ink.title).tint(Ink.teal).environment(\.locale,UIStrings.locale)
+            // The GIF bitmap stores one pixel per point, including on Retina Macs.
+            .environment(\.displayScale,1)
             .preferredColorScheme(.light).id(context)
         view.rootView=AnyView(screen)
         RunLoop.main.run(until:Date().addingTimeInterval(refresh ? 0.09:0.024))
@@ -76,6 +78,26 @@ import SwiftUI
             Root(s:s).header
             Divider()
             body.frame(maxWidth:.infinity,maxHeight:.infinity)
+        }
+    }
+    // Keep the GIF canvas fixed. Lay the native views out again at each size.
+    static func resize(_ s:Session,from:(Int,Int),to:(Int,Int),caption:String,
+                       playbackStart:Double?=nil) throws {
+        let steps=12
+        for i in 0...steps {
+            let x=Double(i)/Double(steps)
+            let u=x*x*(3-2*x)
+            func dimension(_ a:Int,_ b:Int)->CGFloat {
+                CGFloat(a)+CGFloat((Double(b-a)*u/2).rounded()*2)
+            }
+            if let playbackStart { s.transport.seek(playbackStart+Double(i)*0.12) }
+            let window=Root(s:s)
+                .frame(width:dimension(from.0,to.0),height:dimension(from.1,to.1))
+                .clipShape(RoundedRectangle(cornerRadius:12))
+                .shadow(color:Ink.title.opacity(0.18),radius:10,y:3)
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
+                .background(Color(rgb:0xE1EAE9))
+            try frame(window,caption,i==0 ? 1.24 : i==steps ? 1.96:0.12,refresh:i==0)
         }
     }
     static func main() throws {
@@ -101,30 +123,36 @@ import SwiftUI
         window.setFrameOrigin(NSPoint(x:-5000,y:0))
         window.orderFrontRegardless()
         let original=s.days
-        if start("effects",594) {
+        if start("effects",866) {
             s.open(fast)
+            let suite="KeyTrace.Effects."+UUID().uuidString
+            let settings=UserDefaults(suiteName:suite)!
+            defer { settings.removePersistentDomain(forName:suite) }
             for style in RollStyle.allCases {
+                settings.set(style.rawValue,forKey:"keytrace.style")
                 for k in 0..<10 {
-                    let time=1.83+Double(style.rawValue)*1.5+Double(k)*0.12
-                    let scene=RollView(notes:t.notes,time:time,duration:t.duration,live:false,
-                                       style:style.rawValue,horizon:4,onKey:{_,_ in})
-                        .overlay(alignment:.topLeading) {
-                            HStack {
-                                Text(style.name).font(.system(size:22,weight:.semibold))
-                                Spacer()
-                                Text(tr("轻","Soft"))
-                                VelocityKey(style:style).frame(width:115,height:11)
-                                Text(tr("重","Loud"))
-                            }.foregroundStyle(style.text).padding(22)
-                        }
-                    try frame(scene,tr("肖邦 · 瀑布练习曲  Op. 10 No. 1     /     ","Chopin · Waterfall Étude  Op. 10 No. 1     /     ")+style.detail,0.12,refresh:k==0)
+                    t.seek(1.83+Double(k)*0.12)
+                    let scene=Root(s:s).defaultAppStorage(settings)
+                    try frame(scene,style.name+"    /    "+style.detail,0.12,refresh:k==0)
                 }
             }
             try done()
         }
         s.goLive()
         s.page = .overview
-        if start("overview",1108) {
+        if start("resize",862) {
+            let wide=(1096,776)
+            try resize(s,from:wide,to:(640,776),caption:tr("练习日历 · 窄窗分成上下两组，每一天都保持正方形","Calendar · Days stay square as the year wraps into two rows"))
+            s.open(winter)
+            t.setAudio(false)
+            try resize(s,from:(540,460),to:wide,caption:tr("录音室 · 小窗口里仍可定位、变速和切换音源","Studio · Seek, change speed and switch audio even at the smallest size"),playbackStart:18.68)
+            s.goLive()
+            s.page = .library
+            try resize(s,from:wide,to:(640,776),caption:tr("录音库 · 窄窗把录音信息移到曲名下方","Library · Recording details move below the title in a narrow window"))
+            s.page = .overview
+            try done()
+        }
+        if start("overview",1144) {
             let past=original.keys.sorted(by:>).dropFirst(4).first
             for (i,label) in [tr("从每一天的练习时长开始","Start with daily practice time"),
                               tr("点选一天，联动查看每个琴键","Select a day to update every chart"),
@@ -144,7 +172,7 @@ import SwiftUI
             UIStrings.english = !english
             try frame(Root(s:s),tr("简体中文","English"),1.2)
             UIStrings.english=english
-            try frame(Root(s:s),tr("选择 USB 或蓝牙 MIDI 输入","Choose a USB or Bluetooth MIDI input"),2,
+            try frame(Root(s:s),tr("打开 MIDI 输入菜单和蓝牙配置入口","Find Bluetooth setup in the MIDI input menu"),2,
                       overlay:AnyView(DevicePanel(s:s)),anchor:.topTrailing)
             for seconds in [30,60] {
                 s.idle=Double(seconds)
@@ -232,23 +260,17 @@ import SwiftUI
             for full in [true,false] {
                 let at=s.playbackTrack.strikes.first(where:{$0.time>5}) ?? s.playbackTrack.strikes[0]
                 t.seek(at.time)
-                let x=at.time/(full ? t.duration:20.0)
+                let span=full ? t.duration:min(t.duration,20)
+                let left=max(0,min(t.duration-span,at.time-span/2))
+                let x=(at.time-left)/span
                 let y=56-23*Double(at.data2)/127
-                let tracks=StudioTracks(s:s,t:t,full:full,hover:CGPoint(x:x,y:y))
-                let studio=Studio(s:s,t:t)
-                let content=VStack(spacing:0) {
-                    studio.studioHeader
-                    RollView(notes:t.notes,time:t.position,duration:t.duration,live:false,style:0,horizon:4,onKey:{_,_ in})
-                        .clipShape(RoundedRectangle(cornerRadius:14))
-                    tracks
-                    studio.playback
-                }.padding(.horizontal,26).padding(.bottom,18)
-                try frame(page(s,content),full ? tr("全段 · 悬停查看力度","Show all · Hover to inspect velocity"):
+                let studio=Studio(s:s,t:t,initialFull:full,initialHover:CGPoint(x:x,y:y))
+                try frame(page(s,studio),full ? tr("全段 · 悬停查看力度","Show all · Hover to inspect velocity"):
                             tr("局部 · 点击任意轨道跳转","Zoom in · Click a track to seek"),1.6)
             }
             try done()
         }
-        if start("library",906) {
+        if start("library",786) {
             s.goLive()
             s.page = .library
             try frame(Root(s:s),tr("录音库 · 打开演奏或直接播放","Library · Open a take or play it instantly"))

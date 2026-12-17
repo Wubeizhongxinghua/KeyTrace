@@ -3,7 +3,13 @@ import SwiftUI
 struct StudioTracks:View {
     @ObservedObject var s:Session
     @ObservedObject var t:Transport
-    init(s:Session,t:Transport,full:Bool=false,hover:CGPoint?=nil) {
+    private let short:Bool
+    private static let chartHeight:CGFloat = 125
+    private static func padding(short:Bool)->CGFloat { short ? 4:9 }
+    private static func gap(short:Bool)->CGFloat { short ? 6:10 }
+    static func height(short:Bool)->CGFloat { chartHeight + 2*padding(short:short) + gap(short:short) }
+    init(s:Session,t:Transport,full:Bool=false,hover:CGPoint?=nil,short:Bool=false) {
+        self.short=short
         self.s=s
         self.t=t
         _full=State(initialValue:full)
@@ -48,10 +54,10 @@ struct StudioTracks:View {
                 }
                 controls(current:current,selected:selected)
             }
-        }.frame(height:125).padding(.horizontal,15).padding(.vertical,9)
+        }.frame(height:Self.chartHeight).padding(.horizontal,15).padding(.vertical,Self.padding(short:short))
             .background(.white,in:RoundedRectangle(cornerRadius:13))
             .overlay(RoundedRectangle(cornerRadius:13).strokeBorder(Ink.line,lineWidth:0.8))
-            .padding(.top,10)
+            .padding(.top,Self.gap(short:short))
             .onChange(of:s.review?.id) { hover=nil; full=false }
             .popover(isPresented:$settings) { TempoSettings(s:s,config:s.tempoConfig) }
     }
@@ -128,12 +134,18 @@ struct StudioTracks:View {
         let width=size.width, scale=width/max(0.001,high-low)
         func x(_ time:Double)->CGFloat { min(width,max(0,(time-low)*scale)) }
         let ref=s.tempoConfig.reference
+        // Edge labels are flush with the plot. Allow one and a half clock
+        // labels between an edge and its nearest centered tick.
+        let clockWidth = CGFloat(Format.clock(high,tenths:high-low<4).count)*7
+        let space = (s.live ? 31:clockWidth)*1.5 + 5
+        let stride = width >= 4*space ? 1 : width >= 2*space ? 2 : 4
         for i in 0...4 {
             let fraction=CGFloat(i)/4
             let px=fraction*width
             let time=low+(high-low)*fraction
             let label = s.live ? (i==4 ? tr("现在", "Now"):"−\(12-i*3)s") : Format.clock(time,tenths:high-low<4)
             g.box(CGRect(x:px,y:2,width:0.7,height:109),Ink.line)
+            guard i.isMultiple(of:stride) else { continue }
             g.label(label,at:CGPoint(x:px,y:120),anchor:i==0 ? .leading:i==4 ? .trailing:.center,size:10)
         }
         let a=max(0,track.tempo.through(low,at:\.time)-1), b=track.tempo.through(high,at:\.time)

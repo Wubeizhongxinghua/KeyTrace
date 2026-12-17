@@ -19,11 +19,15 @@ struct Root:View {
             header
             Divider().overlay(Ink.line)
             if !s.ready {
-                HStack(spacing:14) {
-                    Text(tr("当前没有可写存档，练习统计已暂停。","No writable archive. Tracking paused."))
+                let warning=Text(tr("当前没有可写存档，练习统计已暂停。","No writable archive. Tracking paused."))
+                let buttons=HStack(spacing:10) {
                     Button(tr("打开存档…","Open Archive…")) { s.chooseArchive() }
                     Button(tr("新建存档…","New Archive…")) { s.chooseDestination(copy:false) }
-                }.padding(.vertical,10)
+                }
+                ViewThatFits(in:.horizontal) {
+                    HStack(spacing:14) { warning; buttons }
+                    VStack(spacing:5) { warning; buttons }
+                }.padding(.vertical,8).padding(.horizontal,12)
             }
             if let msg=s.issue {
                 HStack {
@@ -60,12 +64,23 @@ struct Root:View {
             } message: { take in Text(tr("「\(take.title)」的录音将永久删除。每天的练习统计会保留。","“\(take.title)” will be permanently deleted. Your daily practice statistics will be kept.")) }
     }
     var header:some View {
-        HStack(spacing:10) {
+        GeometryReader { geo in
+            navigation(width:geo.size.width)
+                .frame(maxWidth:.infinity,maxHeight:.infinity)
+        }.frame(height:56).background(.white)
+    }
+    private func navigation(width:CGFloat)->some View {
+        let narrow=width<752
+        let wide=width>=960
+        let mark:CGFloat=wide ? 34:28
+        return HStack(spacing:wide ? 10:7) {
             HStack(spacing:10) {
-                Mark().frame(width:34,height:34)
-                Text(tr("琴迹","KeyTrace")).fixedSize().font(.system(size:19,weight:.bold))
-                Divider().frame(height:20)
-                ArchivePicker(s:s)
+                Mark().frame(width:mark,height:mark).accessibilityLabel(tr("琴迹","KeyTrace"))
+                if wide {
+                    Text(tr("琴迹","KeyTrace")).fixedSize().font(.system(size:19,weight:.bold))
+                    Divider().frame(height:20)
+                }
+                ArchivePicker(s:s).frame(maxWidth:wide ? 166:144,alignment:.leading)
             }
             Spacer(minLength:1)
             HStack(spacing:4) {
@@ -74,23 +89,27 @@ struct Root:View {
                     Button { s.page=p } label: {
                         HStack(spacing:7) {
                             Image(systemName:p.symbol).font(.system(size:14,weight:.medium))
-                            Text(p.label).lineLimit(1).font(.system(size:14,weight:chosen ? .semibold:.medium))
+                            if !narrow {
+                                Text(p.label).lineLimit(1).font(.system(size:14,weight:chosen ? .semibold:.medium))
+                            }
                             if p == .studio && s.recording { Circle().fill(Ink.coral).frame(width:7,height:7) }
                         }.foregroundStyle(chosen ? Ink.teal:Ink.body)
-                            .padding(.horizontal,UIStrings.english ? 10:15).frame(height:35).contentShape(Rectangle())
+                            .padding(.horizontal,wide && !UIStrings.english ? 15:10).frame(minWidth:38,minHeight:35).contentShape(Rectangle())
                             .background(chosen ? Ink.mint:.clear,in:RoundedRectangle(cornerRadius:10))
-                    }.buttonStyle(.plain).accessibilityAddTraits(chosen ? .isSelected:[])
+                    }.buttonStyle(.plain).help(p.label).accessibilityLabel(p.label).accessibilityAddTraits(chosen ? .isSelected:[])
                 }
             }.fixedSize(horizontal:true,vertical:false)
             Spacer(minLength:1)
             Button { s.showOptions.toggle() } label:{
                 HStack(spacing:7) {
                     Circle().fill(s.name == nil ? Color(rgb:0xC78E46) : Color(rgb:0x149F74)).frame(width:8,height:8)
-                    Text(s.name ?? tr("连接 MIDI","Connect MIDI")).lineLimit(1).font(.system(size:12,weight:.medium)).frame(maxWidth:143)
+                    Text(s.name ?? (narrow ? "MIDI":tr("连接 MIDI","Connect MIDI")))
+                        .lineLimit(1).truncationMode(.middle).font(.system(size:12,weight:.medium))
+                        .frame(maxWidth:wide ? 143 : narrow ? 70:105)
                         .fixedSize(horizontal:true,vertical:false)
                     Image(systemName:"chevron.down").font(.system(size:10,weight:.medium))
                 }.foregroundStyle(Ink.body).padding(.horizontal,11).frame(height:31).overlay(Capsule().strokeBorder(Ink.line))
-            }.buttonStyle(.plain).popover(isPresented:$s.showOptions,arrowEdge:.bottom) { DevicePanel(s:s) }
+            }.buttonStyle(.plain).help(s.name ?? tr("连接 MIDI","Connect MIDI")).popover(isPresented:$s.showOptions,arrowEdge:.bottom) { DevicePanel(s:s) }
             Button { UIStrings.choose(english:!UIStrings.english) } label: {
                 HStack(spacing:4) {
                     Image(systemName:"globe")
@@ -99,7 +118,7 @@ struct Root:View {
             }.buttonStyle(.plain).foregroundStyle(Ink.body).help(tr("Switch to English","切换为简体中文"))
             SmallIcon("slider.horizontal.3",tr("计时与数据设置","Timing & data settings")) { rules = true }
                 .foregroundStyle(Ink.body).popover(isPresented:$rules) { RulesView(s:s) }
-        }.padding(.horizontal,27).frame(height:62).background(.white)
+        }.padding(.horizontal,wide ? 27:14)
     }
 }
 struct DevicePanel:View {
@@ -110,19 +129,23 @@ struct DevicePanel:View {
             if s.hub.sources.isEmpty {
                 Text(tr("还没有可用的 MIDI 输入。用 USB 连接钢琴，或在蓝牙 MIDI 配置里配对。","No MIDI sources. Connect a USB keyboard or pair your piano in Bluetooth MIDI Setup.")).captionInk(13).lineSpacing(3)
             } else {
-                ForEach(s.hub.sources,id:\.id) { item in
-                    Button {
-                        s.hub.select(item.id)
-                        s.showOptions=false
-                    } label:{
-                        HStack {
-                            Image(systemName:"pianokeys")
-                            Text(item.name)
-                            Spacer()
-                            if s.activeID==item.id { Image(systemName:"checkmark").foregroundStyle(Ink.teal) }
-                        }.contentShape(Rectangle())
-                    }.buttonStyle(.plain)
-                }
+                ScrollView {
+                    VStack(spacing:8) {
+                        ForEach(s.hub.sources,id:\.id) { item in
+                            Button {
+                                s.hub.select(item.id)
+                                s.showOptions=false
+                            } label:{
+                                HStack {
+                                    Image(systemName:"pianokeys")
+                                    Text(item.name).lineLimit(1).truncationMode(.middle).help(item.name)
+                                    Spacer()
+                                    if s.activeID==item.id { Image(systemName:"checkmark").foregroundStyle(Ink.teal) }
+                                }.frame(height:23).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                }.frame(height:min(CGFloat(s.hub.sources.count)*31,217))
                 if s.activeID != nil {
                     Button(tr("暂停接收 MIDI","Pause MIDI input")) { s.hub.select(nil); s.showOptions=false }.buttonStyle(.plain).foregroundStyle(Ink.sub)
                 }

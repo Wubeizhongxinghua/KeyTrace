@@ -17,7 +17,7 @@ for locale in en zh; do
         title=$(basename "$list" .ffconcat)
         gif="Docs/$locale/$title.gif"
         ffmpeg -nostdin -v error -f concat -safe 0 -i "$list" -filter_complex \
-          "scale=964:-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" \
+          "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" \
           -fps_mode vfr -loop 0 -final_delay 100 -y "$gif"
         frames=$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$gif")
         test "$frames" -gt 1

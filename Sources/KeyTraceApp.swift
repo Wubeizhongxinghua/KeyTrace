@@ -33,7 +33,7 @@ import AppKit
         let hosted=NSHostingView(rootView:LocalizedRoot(s:session))
         hosted.sizingOptions=[]
         window.contentView=hosted
-        window.contentMinSize=NSSize(width:935,height:580)
+        window.contentMinSize=NSSize(width:540,height:460)
         window.center()
         window.setFrameAutosaveName("KeyTrace.Main")
         showMain()

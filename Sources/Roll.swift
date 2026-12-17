@@ -496,11 +496,11 @@ struct RollFrame {
             g.wash(top, in: key, [color, color.opacity(0.96), color])
             g.stroke(top, with: .color(.white.opacity(0.72)), lineWidth: 0.88)
         }
-        let labelY = piano.height - max(13, unit * 0.77)
+        let labelY = piano.height - min(piano.height * 0.19, max(10, unit * 0.77))
         for octave in 1...8 {
             let p = 12 * (octave + 1)
             let color = (active[p]?.velocity ?? 0) > (style.paper ? 48:84) ? Color.white : Color(red: 0.10, green: 0.16, blue: 0.26)
-            let label = Text("C\(octave)").font(.system(size: min(11, unit * 0.51), weight: .medium))
+            let label = Text("C\(octave)").font(.system(size: min(11, unit * 0.65, piano.height * 0.23), weight: .medium))
                 .foregroundColor(color.opacity(octave == 4 ? 0.97 : 0.64))
             g.draw(label, at: CGPoint(x: piano.key(p).midX, y: labelY))
         }

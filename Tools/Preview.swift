@@ -29,6 +29,31 @@ import SwiftUI
             try image.write(to:URL(fileURLWithPath:folder+name+".png"))
             print(name,rect,image.count)
         }
+        if CommandLine.arguments.contains("--sizes") {
+            let sample=base.appendingPathComponent(tr("古典曲目示例","Classical piano collection"))
+            try FileManager.default.copyItem(at:URL(fileURLWithPath:"Examples/Classical"),to:sample)
+            try session.openArchive(sample)
+            for (w,h) in [(540,460),(640,790),(750,560),(785,800),(935,580),(1170,860),(1800,1140)] {
+                session.goLive()
+                session.page = .overview
+                try capture("Overview-\(w)",w,h)
+                if w==540 || w==750 || w==785 || w==1170 {
+                    try capture("Full-\(w)",w,w<785 ? 1600:1150)
+                }
+                session.page = .library
+                try capture("Library-\(w)",w,h)
+                session.goLive()
+                try capture("Live-\(w)",w,h)
+                if let take=session.takes.first {
+                    session.open(take)
+                    session.transport.seek(18.68)
+                    try capture("Playback-\(w)",w,h)
+                }
+            }
+            session.shutdown()
+            window.orderOut(nil)
+            return
+        }
         try capture("Empty",1060,788)
         session.showDemo=true
         try capture("Overview",1170,1060)
