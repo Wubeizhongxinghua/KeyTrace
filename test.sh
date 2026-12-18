@@ -10,6 +10,7 @@ check() {
     ".build/$name"
 }
 check LanguageTests
+check AppearanceTests Sources/{Theme,Appearance}.swift
 check TempoTests Sources/Tempo.swift
 check PedalTests Sources/Pedal.swift
 check PedalSeekTests Sources/{Sound,Transport}.swift

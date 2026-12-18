@@ -7,7 +7,7 @@ struct VelocityKey:View {
             ForEach([1,22,43,64,85,106,127],id:\.self) { velocity in
                 RoundedRectangle(cornerRadius:1.6)
                     .fill(VelocityPalette.color(style,60,velocity))
-                    .overlay(RoundedRectangle(cornerRadius:1.6).strokeBorder(Color.black.opacity(0.11),lineWidth:0.65))
+                    .overlay(RoundedRectangle(cornerRadius:1.6).strokeBorder(Ink.title.opacity(0.2),lineWidth:0.65))
                     .help(tr("力度 \(velocity)", "Velocity \(velocity)"))
             }
         }.accessibilityElement(children:.ignore).accessibilityLabel(tr("力度从 1 至 127，颜色由浅到深", "Velocity from 1 to 127, shown from light to dark"))
@@ -71,7 +71,6 @@ struct EffectPanel:View {
                     current == .simple ? tr("极简仅保留音条与按键。所有风格都按原始力度着色。", "Minimal shows only bars and keys. All styles use the original MIDI velocity for color.") :
                     tr("轻弹色浅，重弹色深。动效强度只调节光晕、粒子和轨迹。", "Louder notes appear darker. Intensity controls the glow, particles and trails.")).captionInk(12).fixedSize(horizontal:false,vertical:true)
         }.padding(compact ? 12:18).frame(width:compact ? 448:548).foregroundStyle(Ink.title).tint(Ink.teal).background(Ink.paper)
-            .preferredColorScheme(.light)
     }
     private func tile(_ item:RollStyle)->some View {
         let selected=current == item
@@ -83,7 +82,7 @@ struct EffectPanel:View {
                     Spacer()
                     if selected { Image(systemName:"checkmark.circle.fill").font(.system(size:13)).foregroundStyle(Ink.teal) }
                 }.padding(.horizontal,compact ? 6:9).frame(height:compact ? 24:27)
-            }.frame(width:tileWidth).background(selected ? Ink.mint:.white)
+            }.frame(width:tileWidth).background(selected ? Ink.mint:Ink.panel)
                 .clipShape(RoundedRectangle(cornerRadius:9))
                 .overlay(RoundedRectangle(cornerRadius:9).strokeBorder(selected ? Ink.teal:Ink.line,lineWidth:selected ? 1.8:0.8))
         }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected:[]).help(item.detail)

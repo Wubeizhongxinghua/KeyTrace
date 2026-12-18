@@ -98,6 +98,7 @@ struct YearCalendar:View {
     let selected:Date?
     var choose:(Date)->Void
     @Environment(\.displayScale) private var scale
+    @Environment(\.colorScheme) private var scheme
     @State private var hover:Date?
     @State private var grid = YearGrid(Calendar.current.component(.year,from:Date()))
     private var maximum:Int { Calendar.current.component(.year,from:today) }
@@ -131,7 +132,7 @@ struct YearCalendar:View {
                     summary.fixedSize()
                     Spacer()
                     legend
-                    Divider().frame(height:15)
+                    Divider().overlay(Ink.line).frame(height:15)
                     yearPicker
                 }
                 VStack(spacing:6) {
@@ -161,14 +162,16 @@ struct YearCalendar:View {
                         for (i,d) in grid.dates.enumerated() where d>=grid.start {
                             let rect=cells.rect(column:i/7,row:i%7)
                             if d>today {
-                                g.stroke(Path(roundedRect:rect,cornerRadius:radius),with:.color(Ink.empty),lineWidth:1)
+                                g.stroke(Path(roundedRect:rect,cornerRadius:radius),with:.color(scheme == .dark ? Ink.line:Ink.empty),lineWidth:1)
                                 continue
                             }
                             g.box(rect,Ink.day(days[d]),radius)
                             if d==selected || d==hover || d==today {
                                 let color=d==hover ? Ink.title:d==selected ? Ink.teal:Ink.sub
                                 let outline=rect.insetBy(dx:-0.45,dy:-0.45)
-                                g.stroke(Path(roundedRect:outline,cornerRadius:radius+0.45),with:.color(color),lineWidth:1.3)
+                                let path=Path(roundedRect:outline,cornerRadius:radius+0.45)
+                                g.stroke(path,with:.color(Ink.panel),lineWidth:2.6)
+                                g.stroke(path,with:.color(color),lineWidth:1.3)
                             }
                         }
                     }.contentShape(Rectangle())
@@ -181,7 +184,9 @@ struct YearCalendar:View {
                     .accessibilityLabel(tr("年度练习日历，共 \(annual.count) 天，\(Format.length(sum))", "Annual practice calendar. \(annual.count) \(annual.count == 1 ? "day" : "days"), \(Format.length(sum))."))
                 }
             }
-            let hint=Text(tr("每格代表一天 · 每 15 分钟加深一档","One square per day · Darker every 15 min")).foregroundStyle(Ink.sub)
+            let hint=Text(scheme == .dark
+                ? tr("每格代表一天 · 每 15 分钟变亮一档","One square per day · Brighter every 15 min")
+                : tr("每格代表一天 · 每 15 分钟加深一档","One square per day · Darker every 15 min")).foregroundStyle(Ink.sub)
             ViewThatFits(in:.horizontal) {
                 HStack { readout; Spacer(); hint }
                 readout.frame(maxWidth:.infinity,alignment:.leading)

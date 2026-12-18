@@ -4,8 +4,43 @@ import Foundation
 
 /// Public operations and callbacks run on the main thread. Only decoding runs on CoreMIDI's thread.
 final class MIDIHub {
-    private(set) var sources: [(id: Int32, name: String)] = []
+    enum Transport: Equatable { case usb, bluetooth, other }
+
+    struct Source: Equatable {
+        let id: Int32
+        let name: String
+        let transport: Transport
+    }
+
+    struct DeviceInfo {
+        let drivers: [String]
+        var model = ""
+        var offline = false
+
+        var transport: Transport {
+            // AppleMIDIUSBDriver, AppleMIDIBluetoothDriver and vendor drivers.
+            // Never infer the transport from the user-editable endpoint name.
+            let owner = drivers.joined(separator: " ").lowercased()
+            if owner.contains("iacdriver") || owner.contains("network") ||
+               owner.contains("rtpdriver") || owner.contains("virtual") { return .other }
+            if owner.contains("bluetooth") || owner.hasPrefix("blemidi") || owner.contains(".blemidi") {
+                return .bluetooth
+            }
+            if owner.contains("usb") || model.localizedCaseInsensitiveContains("USB") { return .usb }
+            return .other
+        }
+    }
+
+    private(set) var sources: [Source] = []
     private(set) var selected: Int32?
+    var isPaused: Bool {
+        if case .manual(nil) = choice { return true }
+        return false
+    }
+    var isAutomatic: Bool {
+        if case .automatic = choice { return true }
+        return false
+    }
     var onSources: (() -> Void)?
     var onDisconnect: (() -> Void)?
     var onEvent: ((PianoEvent) -> Void)?
@@ -23,11 +58,13 @@ final class MIDIHub {
     private var generation = 0
     private var lastTime = 0.0
     private let enumerate: () -> [MIDIEndpointRef]
+    private let deviceInfo: (MIDIEndpointRef) -> DeviceInfo?
 
     init(enumerate: @escaping () -> [MIDIEndpointRef] = {
         (0..<MIDIGetNumberOfSources()).map(MIDIGetSource)
-    }) {
+    }, deviceInfo: @escaping (MIDIEndpointRef) -> DeviceInfo? = MIDIHub.readDevice) {
         self.enumerate = enumerate
+        self.deviceInfo = deviceInfo
     }
 
     func start() {
@@ -47,7 +84,12 @@ final class MIDIHub {
 
     func select(_ id: Int32?) {
         choice = .manual(id)
-        refresh()
+        refresh(force: true)
+    }
+
+    func selectAutomatic() {
+        choice = .automatic
+        refresh(force: true)
     }
 
     func stop() {
@@ -68,26 +110,35 @@ final class MIDIHub {
         let previous = sources
         let oldID = selected
         var endpoints = [Int32: MIDIEndpointRef]()
+        var preferred = Set<Int32>()
         sources = []
         for ref in enumerate() {
             var id: Int32 = 0
-            var offline: Int32 = 0
             guard ref != 0,
                   MIDIObjectGetIntegerProperty(ref, kMIDIPropertyUniqueID, &id) == noErr,
-                  endpoints[id] == nil else { continue }
-            if MIDIObjectGetIntegerProperty(ref, kMIDIPropertyOffline, &offline) == noErr, offline != 0 {
-                continue
-            }
+                  endpoints[id] == nil, !Self.isOffline(ref) else { continue }
+            let device = deviceInfo(ref)
+            guard device?.offline != true else { continue }
             let name = Self.string(ref, kMIDIPropertyDisplayName)
                 ?? Self.string(ref, kMIDIPropertyName) ?? "MIDI \(id)"
             endpoints[id] = ref
-            sources.append((id, name))
+            sources.append(Source(id: id, name: name, transport: device?.transport ?? .other))
+            if Self.isPreferred(name) || Self.isPreferred(device?.model ?? "") {
+                preferred.insert(id)
+            }
         }
 
         let desired: Int32?
         switch choice {
         case .automatic:
-            desired = sources.first { Self.isPreferred($0.name) }?.id
+            let usb = sources.filter { $0.transport == .usb }
+            if usb.count == 1 {
+                desired = usb[0].id
+            } else {
+                let transport: Transport = usb.isEmpty ? .bluetooth : .usb
+                let matches = sources.filter { $0.transport == transport && preferred.contains($0.id) }
+                desired = matches.count == 1 ? matches[0].id : nil
+            }
         case .manual(let id):
             desired = id
         }
@@ -99,7 +150,7 @@ final class MIDIHub {
         } else if selected != nil {
             disconnect()
         }
-        if force || oldID != selected || !sources.elementsEqual(previous, by: ==) {
+        if force || oldID != selected || sources != previous {
             onSources?()
         }
     }
@@ -108,7 +159,23 @@ final class MIDIHub {
         let normalized = name.uppercased().filter { $0.isLetter || $0.isNumber }
             .replacingOccurrences(of: "蓝牙", with: "")
             .replacingOccurrences(of: "BLUETOOTH", with: "")
+            .replacingOccurrences(of: "USB", with: "")
         return normalized.hasSuffix("FP40MIDI") || normalized.hasSuffix("FP40")
+    }
+
+    private static func isOffline(_ ref: MIDIObjectRef) -> Bool {
+        var flag: Int32 = 0
+        return MIDIObjectGetIntegerProperty(ref, kMIDIPropertyOffline, &flag) == noErr && flag != 0
+    }
+
+    private static func readDevice(_ ref: MIDIEndpointRef) -> DeviceInfo? {
+        // CoreMIDI virtual sources have no owning entity. Keep them manually selectable.
+        var entity: MIDIEntityRef = 0, device: MIDIDeviceRef = 0
+        guard MIDIEndpointGetEntity(ref, &entity) == noErr, entity != 0,
+              MIDIEntityGetDevice(entity, &device) == noErr, device != 0 else { return nil }
+        let drivers = [device, entity, ref].compactMap { string($0, kMIDIPropertyDriverOwner) }
+        return DeviceInfo(drivers: drivers, model: string(device, kMIDIPropertyModel) ?? "",
+                          offline: isOffline(entity) || isOffline(device))
     }
 
     private static func string(_ ref: MIDIObjectRef, _ key: CFString) -> String? {

@@ -39,7 +39,7 @@ import SwiftUI
                     if let overlay {
                         ZStack(alignment:anchor) {
                             Color.black.opacity(0.16)
-                            overlay.fixedSize().background(.white,in:RoundedRectangle(cornerRadius:14))
+                            overlay.fixedSize().background(Ink.panel,in:RoundedRectangle(cornerRadius:14))
                             .shadow(color:.black.opacity(0.18),radius:15,y:5)
                                 .padding(.horizontal,32).padding(.top,anchor == .center ? 0:54)
                         }
@@ -57,7 +57,7 @@ import SwiftUI
             .foregroundStyle(Ink.title).tint(Ink.teal).environment(\.locale,UIStrings.locale)
             // The GIF bitmap stores one pixel per point, including on Retina Macs.
             .environment(\.displayScale,1)
-            .preferredColorScheme(.light).id(context)
+            .id(context)
         view.rootView=AnyView(screen)
         RunLoop.main.run(until:Date().addingTimeInterval(refresh ? 0.09:0.024))
         view.layoutSubtreeIfNeeded()
@@ -123,6 +123,7 @@ import SwiftUI
         window.setFrameOrigin(NSPoint(x:-5000,y:0))
         window.orderFrontRegardless()
         let original=s.days
+        if let latest=original.keys.max() { s.today=latest }
         if start("effects",866) {
             s.open(fast)
             let suite="KeyTrace.Effects."+UUID().uuidString
@@ -140,7 +141,7 @@ import SwiftUI
         }
         s.goLive()
         s.page = .overview
-        if start("resize",862) {
+        if enabled.contains("resize") && start("resize",862) {
             let wide=(1096,776)
             try resize(s,from:wide,to:(640,776),caption:tr("练习日历 · 窄窗分成上下两组，每一天都保持正方形","Calendar · Days stay square as the year wraps into two rows"))
             s.open(winter)
@@ -174,11 +175,37 @@ import SwiftUI
             UIStrings.english=english
             try frame(Root(s:s),tr("打开 MIDI 输入菜单和蓝牙配置入口","Find Bluetooth setup in the MIDI input menu"),2,
                       overlay:AnyView(DevicePanel(s:s)),anchor:.topTrailing)
+            let ports=[MIDIHub.Source(id:1,name:"Digital Piano",transport:.usb),
+                       MIDIHub.Source(id:2,name:"MIDI Interface",transport:.usb),
+                       MIDIHub.Source(id:3,name:"Piano BT",transport:.bluetooth)]
+            let panel=DevicePanel(s:s).panel(sources:ports,selected:nil,automatic:true)
+            try frame(Root(s:s),tr("模拟端口 · 一台 USB 琴自动连接，多个输入可手动选择","Simulated ports · Choose the piano when several USB inputs are available"),2.6,
+                      overlay:AnyView(panel),anchor:.topTrailing)
             for seconds in [30,60] {
                 s.idle=Double(seconds)
                 try frame(Root(s:s),tr("按练习习惯调整停顿阈值","Set the pause limit for practice tracking"),1.65,
-                          overlay:AnyView(RulesView(s:s)),anchor:.topTrailing)
+                          overlay:AnyView(AppSettings(s:s)),anchor:.topTrailing)
             }
+            try done()
+        }
+        if start("appearance",866) {
+            let suite="KeyTrace.DemoAppearance."+UUID().uuidString
+            let settings=UserDefaults(suiteName:suite)!
+            defer { settings.removePersistentDomain(forName:suite) }
+            for mode in [AppAppearance.system,.light,.dark] {
+                mode.choose(in:settings)
+                try frame(Root(s:s),tr("外观","Appearance")+"  /  "+mode.label,1.65,
+                          overlay:AnyView(AppSettings(s:s).defaultAppStorage(settings)),anchor:.topTrailing)
+            }
+            try frame(Root(s:s),tr("黑夜 · 查看日历和琴键热图","Dark · Calendar and keyboard heatmap"),1.8)
+            s.open(winter)
+            t.seek(18.68)
+            try frame(Root(s:s),tr("黑夜 · 录音室","Dark · Studio"),1.7)
+            s.goLive()
+            s.page = .library
+            try frame(Root(s:s),tr("黑夜 · 录音库","Dark · Library"),1.7)
+            AppAppearance.light.apply()
+            s.page = .overview
             try done()
         }
         if start("archives") {

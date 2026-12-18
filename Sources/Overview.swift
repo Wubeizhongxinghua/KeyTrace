@@ -84,17 +84,17 @@ struct Overview:View {
             layout {
                 HStack(spacing:gap) {
                     metric(tr("练习时长", "Practice time"),Format.clock(stats.seconds),stats.seconds>=3600 ? tr("时:分:秒", "h:mm:ss") : tr("分:秒", "mm:ss"),stacked,true)
-                    Divider().frame(height:42)
+                    Divider().overlay(Ink.line).frame(height:42)
                     metric(tr("击键次数", "Notes played"),stats.total.formatted(),tr("次", ""),stacked)
                 }
-                if !stacked { Divider().frame(height:42) }
+                if !stacked { Divider().overlay(Ink.line).frame(height:42) }
                 HStack(spacing:gap) {
                     metric(tr("弹过的音", "Distinct pitches"),String(stats.pitches),tr("个", ""),stacked)
-                    Divider().frame(height:42)
+                    Divider().overlay(Ink.line).frame(height:42)
                     metric(tr("平均力度", "Avg. velocity"),stats.total>0 ? String(format:"%.1f",stats.mean) : "—","/ 127",stacked)
                 }
             }
-            Divider().frame(height:stacked ? 85 : 42)
+            Divider().overlay(Ink.line).frame(height:stacked ? 85 : 42)
             RecentBars(today:s.today,days:days,choose:select)
         }.padding(.horizontal,4).padding(.bottom,3)
     }
@@ -182,18 +182,18 @@ struct RulesView:View {
         ViewThatFits(in:.vertical) {
             rules.fixedSize(horizontal:false,vertical:true)
             ScrollView { rules }
-        }.frame(width:400).frame(maxHeight:350)
+        }.frame(width:400).frame(maxHeight:395)
     }
     private var rules:some View {
         VStack(alignment:.leading,spacing:12) {
             PanelTitle(tr("练习如何计时", "How practice time is counted"))
-            Text(tr("从第一个音开始，累计相邻按键与松键之间的时间。和弦同时按下的每个音各计一次，时间只算一遍。长于下方阈值的间隔整段扣除。", "Timing starts with the first note and adds up the gaps between key presses and releases. Each note in a chord counts separately, but the time counts once. Gaps longer than the limit below are excluded in full."))
+            Text(tr("从第一个音开始，累计相邻按键与松键之间的时间。和弦同时按下的每个音各计一次，时间只算一遍。长于下方阈值的间隔整段扣除。", "Timing starts on the first note. Gaps between key presses and releases count up to the limit. Longer gaps are excluded in full. Chords count each note and the time only once."))
             Picker(tr("停顿阈值", "Pause limit"),selection:$s.idle) {
                 ForEach([15.0,30,60,120],id:\.self) { Text(tr("\(Int($0)) 秒", "\(Int($0)) s")).tag($0) }
             }.pickerStyle(.segmented)
-            Text(tr("设置对新输入生效。力度是 MIDI 触键速度，范围 1–127。灰色表示没有击键。点击屏幕键盘可试音和录制，不计入练习。", "The limit applies to new input. MIDI velocity ranges from 1 to 127. Gray keys were not played. You can play and record the onscreen keyboard without adding practice time or notes to your stats."))
+            Text(tr("设置对新输入生效。力度是 MIDI 触键速度，范围 1–127。灰色表示没有击键。点击屏幕键盘可试音和录制，不计入练习。", "The limit applies to new input. Velocity ranges from 1 to 127. Gray keys were not played. You can record onscreen keys without adding to your practice totals."))
             Divider()
-            Text(tr("关闭窗口后继续统计，退出应用后停止。只有开启录音时才会保存可回放的演奏。", "Tracking continues when you close the window and stops when you quit. To play back a performance later, start a recording before you play."))
+            Text(tr("关闭窗口后继续统计，退出应用后停止。只有开启录音时才会保存可回放的演奏。", "Closing the window keeps tracking active. Quitting stops it. Start recording before playing to save a replay."))
             Button(tr("在访达中显示当前存档", "Show Current Archive in Finder")) { s.showArchiveInFinder() }.disabled(!s.ready)
         }.foregroundStyle(Ink.body).lineSpacing(3).padding(20)
     }

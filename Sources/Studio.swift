@@ -60,7 +60,7 @@ struct Studio:View {
                         if let n = s.lastHit, now-n.time < 9 {
                             Text(Format.pitch(n.data1) + tr("     力度 ", "     Velocity ") + String(n.data2)).digits(14,.semibold)
                         } else { Label(tr("实时演奏", "Live"),systemImage:"waveform").font(.system(size:13,weight:.medium)) }
-                        if s.sustaining { Text(tr("延音", "Sustain")).font(.system(size:12)).padding(.horizontal,8).padding(.vertical,4).background(.white.opacity(0.15),in:Capsule()) }
+                        if s.sustaining { Text(tr("延音", "Sustain")).font(.system(size:12)).padding(.horizontal,8).padding(.vertical,4).background(palette.text.opacity(0.15),in:Capsule()) }
                     } else if let take = s.review { Text(take.id == "example" ? Example.title : take.title).lineLimit(1).font(.system(size:14,weight:.medium)) }
                     Spacer()
                     if s.recording {
@@ -76,12 +76,12 @@ struct Studio:View {
                 if s.live && s.lastHit==nil && !s.recording {
                     VStack(spacing:compact ? 7:10) {
                         if !compact {
-                            Image(systemName:"pianokeys").font(.system(size:36,weight:.light)).foregroundStyle(palette.paper ? Ink.teal : Color(rgb:0x8DE2DF))
+                            Image(systemName:"pianokeys").font(.system(size:36,weight:.light)).foregroundStyle(palette.accent)
                         }
                         Text(s.activeID == nil ? tr("连接 MIDI 钢琴，或点击下方琴键", "Connect a MIDI piano or click the keys below") : tr("弹奏钢琴，音符会从琴键升起", "Play your piano to see notes rise from the keys"))
                             .font(.system(size:compact ? 14:16,weight:.medium))
                         Button { s.open(Example.take) } label: { Label(tr("预览示例演奏", "Preview Demo"),systemImage:"play.circle.fill") }
-                            .buttonStyle(ActionStyle(fill:palette.paper ? Ink.teal:.white.opacity(0.13))).padding(.top,compact ? 0:5)
+                            .buttonStyle(ActionStyle(fill:palette.paper ? palette.accent:.white.opacity(0.13))).padding(.top,compact ? 0:5)
                     }.foregroundStyle(palette.text.opacity(0.92))
                         .frame(maxWidth:.infinity,maxHeight:.infinity)
                         .padding(.top,compact ? 34:42).padding(.bottom,min(124,height*0.27))
@@ -115,7 +115,7 @@ struct Studio:View {
                     Image(systemName:"chevron.down").font(.system(size:10))
                 }.font(.system(size:13,weight:.medium)).foregroundStyle(Ink.teal)
                     .padding(.horizontal,11).frame(height:31)
-                    .background(.white,in:RoundedRectangle(cornerRadius:9))
+                    .background(Ink.panel,in:RoundedRectangle(cornerRadius:9))
                     .overlay(RoundedRectangle(cornerRadius:9).strokeBorder(Ink.line))
             }.buttonStyle(.plain).fixedSize()
                 .help(tr("钢琴特效", "Piano Effects"))
@@ -168,7 +168,7 @@ struct Studio:View {
                     SmallIcon("backward.end.fill",tr("回到开头", "Go to beginning")) { t.seek(0) }
                     SmallIcon("gobackward.5",tr("后退 5 秒", "Skip back 5 seconds")) { t.seek(t.position-5) }
                     Button { t.running ? t.pause():t.play() } label: {
-                        Image(systemName:t.running ? "pause.fill":"play.fill").font(.system(size:17)).foregroundStyle(.white).frame(width:diameter,height:diameter).background(Ink.teal,in:Circle())
+                        Image(systemName:t.running ? "pause.fill":"play.fill").font(.system(size:17)).foregroundStyle(.white).frame(width:diameter,height:diameter).background(Ink.action,in:Circle())
                     }.buttonStyle(.plain).keyboardShortcut(.space,modifiers:[]).accessibilityLabel(t.running ? tr("暂停", "Pause"):tr("播放", "Play"))
                     SmallIcon("goforward.5",tr("前进 5 秒", "Skip ahead 5 seconds")) { t.seek(t.position+5) }
                     SmallIcon("stop.fill",tr("停止", "Stop")) { t.pause(); t.seek(0) }
@@ -266,7 +266,7 @@ struct Library:View {
                         TextField(tr("按名称查找", "Search by name"),text:$search).textFieldStyle(.plain)
                         if !search.isEmpty { Button { search="" } label: { Image(systemName:"xmark.circle.fill") }
                                 .buttonStyle(.plain).accessibilityLabel(tr("清除搜索", "Clear search")) }
-                    }.padding(.horizontal,10).frame(maxWidth:narrow ? .infinity:240).frame(height:32).background(.white,in:RoundedRectangle(cornerRadius:9))
+                    }.padding(.horizontal,10).frame(maxWidth:narrow ? .infinity:240).frame(height:32).background(Ink.panel,in:RoundedRectangle(cornerRadius:9))
                     Button { s.goLive() } label:{ Label(s.recording ? tr("正在录音", "Recording"):tr("新建录音", "New Recording"),systemImage:"record.circle") }.buttonStyle(ActionStyle(fill:Ink.coral)).fixedSize()
                 }
             }

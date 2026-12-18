@@ -11,7 +11,16 @@ struct KeyMeasure {
     func value(_ pitch:Int)->Double { velocity ? stats.mean(at:pitch) : Double(stats.counts[pitch]) }
     func level(_ pitch:Int)->Double { value(pitch)/Double(maximum) }
     func color(_ pitch:Int)->Color { Ink.level(level(pitch),velocity:velocity) }
-    var accent:Color { velocity ? Ink.rose : Color(rgb:0x206C86) }
+    var accent:Color { velocity ? Ink.rose : Color(rgb:0x206C86,dark:0x7BD6EE) }
+    static let selection = Color(rgb:0xDB7B32,dark:0xFFB260)
+    static func labelColor(on fill:Color,in environment:EnvironmentValues) -> Color {
+        // Keys and cells may stay pale in dark mode. Resolve the actual fill,
+        // keeping 4.5:1 contrast through the middle of both gradients.
+        let c=fill.resolve(in:environment)
+        let luminance=0.2126*c.linearRed + 0.7152*c.linearGreen + 0.0722*c.linearBlue
+        if luminance>=0.29 { return Color(rgb:0x192E3A) }
+        return luminance>0.179 ? .black:.white
+    }
     var legend:some View {
         HStack(spacing:6) {
             Text(velocity ? "1" : "0")
@@ -23,6 +32,9 @@ struct KeyMeasure {
 }
 
 struct KeyChart:View {
+    private static let blackKey=Color(rgb:0x192E3A,dark:0x0B1216)
+    private static let whiteKey=Color(rgb:0xF5F8F9,dark:0xC4D0D8)
+    private static let keyEdge=Color(rgb:0xAFBFC6,dark:0x778D98)
     let m:KeyMeasure
     @Binding var hover:Int?
     @Binding var pinned:Int?
@@ -53,23 +65,24 @@ struct KeyChart:View {
                     let selected = pitch == i
                     let rect = key.offsetBy(dx:0,dy:top).insetBy(dx:0.55,dy:0.75)
                     let active = m.stats.counts[i] > 0
-                    let tone = active ? m.color(i) : (isBlack ? Ink.title : Color(rgb:0xF5F8F9))
+                    let tone = active ? m.color(i) : (isBlack ? Self.blackKey : Self.whiteKey)
                     let path = Path(roundedRect:rect,cornerRadius:isBlack ? 2.5:3)
                     g.fill(path,with:.color(tone))
-                    g.stroke(path,with:.color(isBlack ? Ink.title : Color(rgb:0xAFBFC6)),lineWidth:isBlack ? 1.1:0.6)
+                    g.stroke(path,with:.color(isBlack ? Self.blackKey:Self.keyEdge),lineWidth:isBlack ? 1.1:0.6)
                     if active {
                         let height = max(2,m.level(i)*(base-2))
                         let w = min(9,layout.unit*0.37)
-                        g.box(CGRect(x:key.midX-w/2,y:base-height,width:w,height:height),m.color(i),min(2,height/2))
+                        g.box(CGRect(x:key.midX-w/2,y:base-height,width:w,height:height),tone,min(2,height/2))
                     }
                     if selected {
                         g.box(CGRect(x:key.midX-0.6,y:0,width:1.2,height:base+5),Ink.title.opacity(0.6))
-                        g.stroke(path,with:.color(Color(rgb:0xDC8542)),lineWidth:2.3)
+                        g.stroke(path,with:.color(KeyMeasure.selection),lineWidth:2.3)
                     }
                     if i%12==0 || i==21 {
                         let x = labelsBelow ? min(size.width-7,max(i == 24 ? 24 : 7,key.midX)) : key.midX
                         let y = labelsBelow ? size.height-7 : rect.maxY-12
-                        g.label(Format.pitch(i),at:CGPoint(x:x,y:y),size:10,color:!labelsBelow && m.level(i)>0.5 ? .white:Ink.body,weight:.medium)
+                        let text = labelsBelow ? Ink.body : KeyMeasure.labelColor(on:tone,in:g.environment)
+                        g.label(Format.pitch(i),at:CGPoint(x:x,y:y),size:10,color:text,weight:.medium)
                     }
                 }
             }.contentShape(Rectangle())
@@ -107,11 +120,12 @@ struct OctaveMatrix:View {
                         guard (21...108).contains(i) else { continue }
                         let rect=CGRect(x:30+w*CGFloat(c)+1.5,y:19+h*CGFloat(r)+1.5,width:w-3,height:h-3)
                         let active = m.stats.counts[i]>0
-                        g.box(rect,active ? m.color(i):Ink.empty,3)
-                        if (hover ?? pinned) == i { g.stroke(Path(roundedRect:rect,cornerRadius:3),with:.color(Color(rgb:0xDB7B32)),lineWidth:2) }
+                        let fill = active ? m.color(i):Ink.empty
+                        g.box(rect,fill,3)
+                        if (hover ?? pinned) == i { g.stroke(Path(roundedRect:rect,cornerRadius:3),with:.color(KeyMeasure.selection),lineWidth:2) }
                         let value = active ? String(max(1,Int(m.value(i).rounded()))) : ""
                         if active && CGFloat(value.count)*6.6 < rect.width-3 {
-                            g.label(value,at:CGPoint(x:rect.midX,y:rect.midY),size:10,color:m.level(i)>0.54 ? .white:Ink.title)
+                            g.label(value,at:CGPoint(x:rect.midX,y:rect.midY),size:10,color:KeyMeasure.labelColor(on:fill,in:g.environment))
                         }
                     }
                 }
@@ -167,6 +181,7 @@ struct VelocityChart:View {
                         let x = x0+(size.width-x0)*stats.mean/128
                         var path=Path()
                         path.move(to:CGPoint(x:x,y:6)); path.addLine(to:CGPoint(x:x,y:h+12))
+                        g.stroke(path,with:.color(Ink.panel),style:StrokeStyle(lineWidth:2.7,dash:[3,3]))
                         g.stroke(path,with:.color(Ink.title),style:StrokeStyle(lineWidth:1.3,dash:[3,3]))
                     }
                 }.contentShape(Rectangle()).onContinuousHover { phase in

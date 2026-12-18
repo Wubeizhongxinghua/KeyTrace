@@ -21,7 +21,12 @@ struct StudioTracks:View {
     private let velocityLane:ClosedRange<CGFloat>=29...59
     @State private var settings=false
     @State private var full=false
-    private let shades=[Color(rgb:0x287FAB),Color(rgb:0x835CAF),Color(rgb:0xBE7933)]
+    private static let shades = [
+        Color(rgb:0x287FAB,dark:0x73C5EE),
+        Color(rgb:0x835CAF,dark:0xCBA8F7),
+        Color(rgb:0xBE7933,dark:0xF2B573)
+    ]
+    private static let hoverLine = Color(rgb:0xCF7726,dark:0xFFB665)
     var body:some View {
         TimelineView(.animation(minimumInterval:1/24.0,paused:s.live ? !s.animating && !s.recording : !t.running)) { _ in
             let current=s.live ? Timebase.now : t.position
@@ -55,7 +60,7 @@ struct StudioTracks:View {
                 controls(current:current,selected:selected)
             }
         }.frame(height:Self.chartHeight).padding(.horizontal,15).padding(.vertical,Self.padding(short:short))
-            .background(.white,in:RoundedRectangle(cornerRadius:13))
+            .background(Ink.panel,in:RoundedRectangle(cornerRadius:13))
             .overlay(RoundedRectangle(cornerRadius:13).strokeBorder(Ink.line,lineWidth:0.8))
             .padding(.top,Self.gap(short:short))
             .onChange(of:s.review?.id) { hover=nil; full=false }
@@ -95,10 +100,10 @@ struct StudioTracks:View {
             ForEach(0..<3,id:\.self) { i in
                 let lane=track.lanes[i], value=lane.value(at:time)
                 HStack(spacing:6) {
-                    Circle().fill(value>0 ? shades[i] : Ink.line).frame(width:7,height:7)
+                    Circle().fill(value>0 ? Self.shades[i] : Ink.line).frame(width:7,height:7)
                     Text(PerformanceTrack.labels[i]).font(.system(size:11,weight:.medium)).foregroundStyle(Ink.body)
                     Spacer()
-                    Text(lane.changes.isEmpty ? "—":String(value)).digits(12,.semibold).foregroundStyle(value>0 ? shades[i] : Ink.sub)
+                    Text(lane.changes.isEmpty ? "—":String(value)).digits(12,.semibold).foregroundStyle(value>0 ? Self.shades[i] : Ink.sub)
                 }.frame(height:17).help(tr("CC\(PerformanceTrack.controls[i]) · 原始值 0–127，64 及以上为踩下", "CC\(PerformanceTrack.controls[i]) · Raw value 0–127. Values of 64 and above indicate a pressed pedal."))
             }
             Spacer(minLength:0)
@@ -198,14 +203,14 @@ struct StudioTracks:View {
                 let stop=j+1<right ? lane.changes[j+1].time : high
                 let height=max(1.5,13*CGFloat(change.value)/127)
                 let rect=CGRect(x:x(change.time),y:base-height,width:max(0.9,x(stop)-x(change.time)),height:height)
-                g.box(rect,shades[i].opacity(change.value>=64 ? 0.90:0.50))
+                g.box(rect,Self.shades[i].opacity(change.value>=64 ? 0.90:0.50))
             }
         }
         let px=x(position)
         g.box(CGRect(x:px-0.75,y:0,width:1.5,height:110),Ink.title,0.75)
         if let hover {
             let h=hit.map { x($0.time) } ?? hover.x*width
-            g.box(CGRect(x:h-0.65,y:0,width:1.3,height:110),Color(rgb:0xCF7726),0.65)
+            g.box(CGRect(x:h-0.65,y:0,width:1.3,height:110),Self.hoverLine,0.65)
         }
         if let hit {
             let cx=x(hit.time),cy=level(hit)
@@ -220,7 +225,7 @@ struct StudioTracks:View {
             for (index,note) in chord.prefix(rows*columns).enumerated() {
                 let pos=CGPoint(x:left+CGFloat(index%columns*64+32),y:71+CGFloat(index/columns*15))
                 let label="\(Format.pitch(note.data1))  \(note.data2)"
-                g.label(label,at:pos,size:11,color:note==hit ? .white:Color.white.opacity(0.78),weight:note==hit ? .bold:.regular)
+                g.label(label,at:pos,size:11,color:Ink.panel.opacity(note==hit ? 1:0.78),weight:note==hit ? .bold:.regular)
             }
         }
     }

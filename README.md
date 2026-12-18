@@ -7,23 +7,39 @@
   <a href="https://github.com/Wubeizhongxinghua/KeyTrace/releases/latest">Release notes</a>
 </p>
 
-![The same piano passage in all eight Studio effects](Docs/en/effects.gif)
+![Connect a piano over USB or Bluetooth MIDI, track practice automatically, press Command R to record and save, then replay in Library](Docs/en/workflow.svg)
 
-In **Studio → Effects**, choose Aurora, Amber, Minimal, Tide, Ribbon, Ember, Neon or Ink. Adjust the glow, particles and trails with **Effect intensity**, or use **Reset**. **Time span** shows 2–8 seconds of notes. macOS Reduce Motion turns off extra animation. All eight styles use the original MIDI velocity.
-
-The GIFs show native KeyTrace views driven by simulated events and practice data.
+**Connect your piano and look for the green dot.** Play a few notes and press ⌘1 to see your practice stats. Press ⌘R to start recording, press it again to save, then open Library with ⌘3.
 
 ## Get started
 
-**v1.3.1** runs on macOS 15 or later. The universal app includes Apple silicon (`arm64`) and Intel (`x86_64`) builds. Runtime testing was on Apple silicon. The app has a local ad hoc signature and has not been notarized by Apple. macOS may block launch. You can also [build from source](#build-and-test).
+**v1.3.2** runs on macOS 15 or later. The universal app includes Apple silicon (`arm64`) and Intel (`x86_64`) builds. Runtime testing was on Apple silicon. The app has a local ad hoc signature and has not been notarized by Apple. macOS may block launch. You can also [build from source](#build-and-test).
 
 1. Unzip the download, move `KeyTrace.app` to Applications and open it. The first launch uses Simplified Chinese if the preferred system language is Chinese, and English otherwise. The top-right globe and the **语言 / Language** menu both switch languages immediately and remember your choice.
-2. Connect a USB MIDI keyboard or open **Connect MIDI → Bluetooth MIDI Setup** (⌘B) to pair a piano. KeyTrace automatically selects an available **FP-40 MIDI** port. Pairing **FP-40 Audio** alone supplies no key data. Select other keyboards manually from the input list.
-3. Look for a green dot and the port name. Play a chord and check **Overview**. The input menu also lets you rescan or pause reception. Choose the port again to resume.
+2. Connect the piano using one of the options below. Open **Connect MIDI** at the top right to see the inputs. In narrow windows the button reads **MIDI**.
+3. Check for a green dot and the port name. Play a chord and confirm that **Notes played** increases in **Overview**.
 
-![Switching languages, opening the MIDI input menu and changing the pause limit](Docs/en/setup.gif)
+| Connection | Instructions |
+| --- | --- |
+| USB cable | Connect the piano’s **USB TO HOST** or **USB COMPUTER** port to your Mac with a USB data cable. |
+| Five-pin MIDI | Connect **MIDI OUT** on the piano to **MIDI IN** on a USB MIDI interface, then plug the interface into your Mac. |
+| Bluetooth MIDI | Press ⌘B to open **Bluetooth MIDI Setup** and connect the piano’s MIDI port. A Bluetooth audio connection alone carries no keystrokes. |
+
+**Auto-connect · Prefer USB** is on by default. KeyTrace selects a single recognized USB MIDI input automatically. With multiple USB inputs, it selects a unique FP-40 match or waits for you to choose. With no USB input, it looks for a single matching FP-40 Bluetooth port. KeyTrace listens to one input at a time.
+
+If your piano is missing, check the data cable and manufacturer’s driver, then click **Rescan**. Some ports appear as **MIDI** and can be selected manually. A manually selected port reconnects when it returns with the same device ID. **Pause MIDI input** stays in effect across hot plugs. Select a port or **Auto-connect · Prefer USB** to resume.
+
+![Switching languages, viewing sample USB and Bluetooth MIDI inputs and changing the pause limit](Docs/en/setup.gif)
 
 **Tracking starts with your first note.** Recording is optional. Close the window to keep tracking in the background and click the Dock icon to return. Closing, quitting or putting the Mac to sleep stops and saves an active recording. Tracking requires the app to be running, the Mac awake and a MIDI source connected.
+
+### Choose an appearance
+
+Open **Appearance** in the menu bar or click the sliders at the top right. **System** follows macOS automatically. Select **Light** or **Dark** to keep a fixed appearance. KeyTrace remembers your choice.
+
+![Switching between System, Light and Dark, then viewing Overview, Studio and Library in Dark mode](Docs/en/appearance.gif)
+
+The GIFs use native KeyTrace views with simulated performances, practice data and sample MIDI ports.
 
 ### Try it without a piano
 
@@ -37,17 +53,9 @@ In **Library**, open a take marked **MIDI + Audio** to compare MIDI playback wit
 
 > **The sample archive is writable.** Before practicing, use the folder menu at the top left to switch back to your own archive.
 
-## Resize the window
-
-The window can shrink to a **540 × 460 pt** content area. At narrow widths the toolbar shows icons. Use ⌘1, ⌘2 and ⌘3 to switch between Overview, Studio and Library.
-
-![The same window showing the calendar, Winter Wind playback and the recording library at different sizes](Docs/en/resize.gif)
-
-Each day stays square. When a single row of weeks would be too tight, the calendar wraps at the week containing July 1. Studio keeps playback and recording controls at the bottom. Library moves the recording details below each title.
-
 ## Explore your practice
 
-Choose **Today**, **7 days**, **30 days** or **All time** to see practice time, notes played, distinct pitches and average velocity. Click a recent bar or a calendar square to inspect one day. Browse years with the arrows. Weeks start on Monday and each shade adds 15 minutes, up to 60+.
+Choose **Today**, **7 days**, **30 days** or **All time** to see practice time, notes played, distinct pitches and average velocity. Click a recent bar or a calendar square to inspect one day. Browse years with the arrows. Weeks start on Monday. Each shade adds 15 minutes, up to 60+. More practice gives a darker square in Light mode and a brighter one in Dark mode.
 
 ![Selecting a date and inspecting individual keys, octaves and velocity](Docs/en/overview.gif)
 
@@ -57,7 +65,7 @@ Choose **Today**, **7 days**, **30 days** or **All time** to see practice time, 
 <details>
 <summary>How practice time and notes are counted</summary>
 
-The timer adds intervals between consecutive key presses and releases. In **Timing & data settings**, choose 15, 30 (default), 60 or 120 seconds. The limit applies to new input. A 31-second gap at the default contributes zero seconds, even on a held note. Intervals split at local midnight.
+The timer adds intervals between consecutive key presses and releases. In **Appearance, timing & data settings**, choose 15, 30 (default), 60 or 120 seconds. The limit applies to new input. A 31-second gap at the default contributes zero seconds, even on a held note. Intervals split at local midnight.
 
 Each Note On with velocity 1–127 counts once, including each note in a chord. Releases, zero-velocity Note On events and pedals add no strikes. Average velocity is the arithmetic mean of all counted strikes.
 
@@ -86,6 +94,12 @@ Open a recording from **Library**. Press Space to play or pause, drag the slider
 ![Seeking during playback and adjusting subdivision and reference BPM](Docs/en/playback.gif)
 
 For a dual recording, switch between the Mac’s synthesized **MIDI** piano and recorded **Audio**. Both use the current Mac output and share the recorded note display. If audio ends early or cannot be read, KeyTrace falls back to MIDI. Choose **Back to Live** to play again.
+
+### Piano effects
+
+![The same piano passage in all eight Studio effects](Docs/en/effects.gif)
+
+In **Studio → Effects**, choose Aurora, Amber, Minimal, Tide, Ribbon, Ember, Neon or Ink. Adjust the glow, particles and trails with **Effect intensity**, or use **Reset**. **Time span** shows 2–8 seconds of notes. macOS Reduce Motion turns off extra animation. All eight styles use the original MIDI velocity.
 
 ### Set the beat
 
@@ -137,6 +151,7 @@ Use macOS 15+ with Xcode or Command Line Tools providing Swift and the macOS 15 
 ./sample.sh --verify    # Check the bundled archive on a temporary copy
 ./preview.sh            # Render both languages into Preview/
 ./preview.sh --sizes    # Preview compact and wide layouts in both languages
+./preview.sh --dark     # Preview Dark mode
 ./demo.sh               # Generate README GIFs with ffmpeg and ffprobe
 ./release.sh            # Package ZIPs and SHA256SUMS.txt in dist/
 ```

@@ -35,7 +35,7 @@ struct Root:View {
                     Text(msg).lineLimit(3)
                     Spacer()
                     SmallIcon("xmark",tr("关闭提示","Dismiss")) { s.issue=nil }
-                }.padding(.horizontal,24).padding(.vertical,4).foregroundStyle(Color(rgb:0x923E30)).background(Color(rgb:0xFFF1E7))
+                }.padding(.horizontal,24).padding(.vertical,4).foregroundStyle(Color(rgb:0x923E30,dark:0xFFCAB4)).background(Color(rgb:0xFFF1E7,dark:0x452F2C))
             }
             Group {
                 switch s.page {
@@ -45,7 +45,6 @@ struct Root:View {
                 }
             }.frame(maxWidth:.infinity,maxHeight:.infinity)
         }.foregroundStyle(Ink.title).tint(Ink.teal).background(Ink.paper)
-            .preferredColorScheme(.light)
             .sheet(isPresented:Binding(get:{s.rendering != nil},set:{_ in})) {
                 VStack(alignment:.leading,spacing:14) {
                     PanelTitle(tr("正在导出钢琴音频","Rendering piano audio"))
@@ -67,7 +66,7 @@ struct Root:View {
         GeometryReader { geo in
             navigation(width:geo.size.width)
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
-        }.frame(height:56).background(.white)
+        }.frame(height:56).background(Ink.panel)
     }
     private func navigation(width:CGFloat)->some View {
         let narrow=width<752
@@ -116,47 +115,90 @@ struct Root:View {
                     Text(tr("EN","中")).font(.system(size:12,weight:.medium))
                 }.frame(height:31).contentShape(Rectangle())
             }.buttonStyle(.plain).foregroundStyle(Ink.body).help(tr("Switch to English","切换为简体中文"))
-            SmallIcon("slider.horizontal.3",tr("计时与数据设置","Timing & data settings")) { rules = true }
-                .foregroundStyle(Ink.body).popover(isPresented:$rules) { RulesView(s:s) }
+            SmallIcon("slider.horizontal.3",tr("外观、计时与数据设置","Appearance, timing & data settings")) { rules = true }
+                .foregroundStyle(Ink.body).popover(isPresented:$rules) { AppSettings(s:s) }
         }.padding(.horizontal,wide ? 27:14)
     }
 }
+struct AppSettings:View {
+    @ObservedObject var s:Session
+    var body:some View {
+        VStack(spacing:0) {
+            AppearancePicker().padding(.horizontal,20).padding(.vertical,14)
+            Divider()
+            RulesView(s:s)
+        }.frame(width:400).foregroundStyle(Ink.title)
+    }
+}
+
 struct DevicePanel:View {
     @ObservedObject var s:Session
     var body:some View {
-        VStack(alignment:.leading,spacing:13) {
-            PanelTitle(tr("MIDI 输入","MIDI Input"))
-            if s.hub.sources.isEmpty {
-                Text(tr("还没有可用的 MIDI 输入。用 USB 连接钢琴，或在蓝牙 MIDI 配置里配对。","No MIDI sources. Connect a USB keyboard or pair your piano in Bluetooth MIDI Setup.")).captionInk(13).lineSpacing(3)
+        panel(sources:s.hub.sources,selected:s.activeID,automatic:s.hub.isAutomatic)
+    }
+    func panel(sources:[MIDIHub.Source],selected:Int32?,automatic:Bool)->some View {
+        VStack(alignment:.leading,spacing:12) {
+            HStack {
+                PanelTitle(tr("MIDI 输入","MIDI Input"))
+                Spacer()
+                Button { s.hub.start() } label:{
+                    Label(tr("重新扫描","Rescan"),systemImage:"arrow.clockwise")
+                }.buttonStyle(.plain).foregroundStyle(Ink.teal)
+            }
+            Button { s.hub.selectAutomatic() } label: {
+                HStack {
+                    Image(systemName:"cable.connector")
+                    Text(tr("自动连接 · USB 优先","Auto-connect · Prefer USB"))
+                    Spacer()
+                    if automatic { Image(systemName:"checkmark") }
+                }.padding(.horizontal,10).frame(height:33)
+                    .background(automatic ? Ink.mint:Ink.empty,in:RoundedRectangle(cornerRadius:8))
+                    .contentShape(Rectangle())
+            }.buttonStyle(.plain).foregroundStyle(automatic ? Ink.teal:Ink.body)
+                .accessibilityAddTraits(automatic ? .isSelected:[])
+            if selected == nil {
+                if s.hub.isPaused {
+                    Text(tr("已暂停接收。选择输入端口或恢复自动连接。","Input paused. Select a port or resume auto-connect.")).captionInk(13)
+                } else if !automatic {
+                    Text(tr("等待所选设备重新连接，也可选择其他输入。","Waiting for your device to reconnect. You can also choose another input.")).captionInk(13)
+                } else if !sources.isEmpty {
+                    Text(tr("请选择钢琴使用的 MIDI 输入端口。","Choose the MIDI input for your piano.")).captionInk(13)
+                }
+            }
+            if sources.isEmpty {
+                Text(tr("用 USB 数据线把钢琴的 USB TO HOST 口接到 Mac。使用 USB MIDI 接口时，把钢琴的 MIDI OUT 接到接口的 MIDI IN。","Connect USB TO HOST to your Mac with a USB data cable. For a USB MIDI interface, connect the piano’s MIDI OUT to the interface’s MIDI IN."))
+                    .captionInk(13).lineSpacing(3).fixedSize(horizontal:false,vertical:true)
             } else {
                 ScrollView {
-                    VStack(spacing:8) {
-                        ForEach(s.hub.sources,id:\.id) { item in
+                    VStack(spacing:4) {
+                        ForEach(sources,id:\.id) { item in
                             Button {
                                 s.hub.select(item.id)
                                 s.showOptions=false
                             } label:{
-                                HStack {
+                                HStack(spacing:8) {
                                     Image(systemName:"pianokeys")
                                     Text(item.name).lineLimit(1).truncationMode(.middle).help(item.name)
-                                    Spacer()
-                                    if s.activeID==item.id { Image(systemName:"checkmark").foregroundStyle(Ink.teal) }
-                                }.frame(height:23).contentShape(Rectangle())
-                            }.buttonStyle(.plain)
+                                    Spacer(minLength:1)
+                                    Text(item.transport == .usb ? "USB" : item.transport == .bluetooth ? tr("蓝牙","Bluetooth") : "MIDI")
+                                        .font(.system(size:11,weight:.semibold))
+                                        .padding(.horizontal,7).padding(.vertical,3).background(Ink.empty,in:Capsule())
+                                    if selected==item.id { Image(systemName:"checkmark.circle.fill").foregroundStyle(Ink.teal) }
+                                }.frame(height:30).contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityAddTraits(selected==item.id ? .isSelected:[])
                         }
                     }
-                }.frame(height:min(CGFloat(s.hub.sources.count)*31,217))
-                if s.activeID != nil {
-                    Button(tr("暂停接收 MIDI","Pause MIDI input")) { s.hub.select(nil); s.showOptions=false }.buttonStyle(.plain).foregroundStyle(Ink.sub)
+                }.frame(height:min(CGFloat(sources.count)*34,136))
+                if selected != nil {
+                    Button(tr("暂停接收 MIDI","Pause MIDI input")) { s.hub.select(nil); s.showOptions=false }
+                        .buttonStyle(.plain).foregroundStyle(Ink.sub)
                 }
             }
             Divider()
-            HStack {
-                Button { s.showOptions=false; s.pair() } label:{ Label(tr("蓝牙 MIDI 配置","Bluetooth MIDI Setup"),systemImage:"antenna.radiowaves.left.and.right") }.buttonStyle(ActionStyle())
-                Spacer()
-                SmallIcon("arrow.clockwise",tr("重新扫描","Rescan")) { s.hub.start() }
-            }
-        }.padding(19).frame(width:307)
+            Button { s.showOptions=false; s.pair() } label:{
+                Label(tr("蓝牙 MIDI 配置","Bluetooth MIDI Setup"),systemImage:"antenna.radiowaves.left.and.right")
+            }.buttonStyle(ActionStyle())
+        }.padding(18).frame(width:344).foregroundStyle(Ink.title)
     }
 }
 struct EditTitle:View {

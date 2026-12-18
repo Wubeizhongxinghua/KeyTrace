@@ -17,17 +17,18 @@ import AppKit
         withExtendedLifetime(delegate) { app.run() }
     }
     func applicationDidFinishLaunching(_ notification:Notification) {
-        NSApp.appearance = NSAppearance(named:.aqua)
+        AppAppearance.saved().apply()
         session=Session(opening:opening)
         installMenu()
         NotificationCenter.default.addObserver(self,selector:#selector(refreshLanguage),name:UIStrings.didChange,object:nil)
+        NotificationCenter.default.addObserver(self,selector:#selector(refreshAppearanceMenu),name:AppAppearance.didChange,object:nil)
         let visible=NSScreen.main?.visibleFrame ?? NSRect(x:0,y:0,width:1200,height:840)
         let size=NSSize(width:min(1170,visible.width-36),height:min(860,visible.height-60))
         window=NSWindow(contentRect:NSRect(origin:.zero,size:size),styleMask:[.titled,.resizable,.closable,.miniaturizable],backing:.buffered,defer:false)
         window.title="琴迹 · KeyTrace"
         window.titlebarAppearsTransparent=true
         window.titleVisibility = .hidden
-        window.backgroundColor = .white
+        window.backgroundColor = .windowBackgroundColor
         window.isReleasedWhenClosed=false
         window.delegate=self
         let hosted=NSHostingView(rootView:LocalizedRoot(s:session))
@@ -76,6 +77,16 @@ import AppKit
     }
     @objc private func useChinese() { UIStrings.choose(english:false) }
     @objc private func useEnglish() { UIStrings.choose(english:true) }
+    private var appearanceItems:[NSMenuItem]=[]
+    @MainActor @objc private func chooseAppearance(_ sender:NSMenuItem) {
+        (sender.representedObject as? AppAppearance)?.choose()
+    }
+    @objc private func refreshAppearanceMenu() {
+        let current=AppAppearance.saved()
+        for item in appearanceItems {
+            item.state=(item.representedObject as? AppAppearance)==current ? .on:.off
+        }
+    }
     private func installMenu() {
         let bar=NSMenu()
         func submenu(_ title:String)->NSMenu {
@@ -103,6 +114,15 @@ import AppKit
         for (title,action,key) in [(tr("练习概览","Overview"),#selector(overview),"1"),(tr("录音室","Studio"),#selector(studio),"2"),(tr("录音库","Library"),#selector(library),"3"),(tr("开始录音或停止并保存","Start Recording or Stop & Save"),#selector(record),"r"),(tr("蓝牙 MIDI 配置…","Bluetooth MIDI Setup…"),#selector(bluetooth),"b")] {
             menu.addItem(withTitle:title,action:action,keyEquivalent:key).target=self
         }
+        let appearance=submenu(tr("外观","Appearance"))
+        appearanceItems=AppAppearance.allCases.map { mode in
+            let item=appearance.addItem(withTitle:mode.label,action:#selector(chooseAppearance(_:)),keyEquivalent:"")
+            item.representedObject=mode
+            item.image=NSImage(systemSymbolName:mode.symbol,accessibilityDescription:nil)
+            item.target=self
+            return item
+        }
+        refreshAppearanceMenu()
         let language=submenu("语言 / Language")
         let chinese=language.addItem(withTitle:"简体中文",action:#selector(useChinese),keyEquivalent:"")
         let english=language.addItem(withTitle:"English",action:#selector(useEnglish),keyEquivalent:"")

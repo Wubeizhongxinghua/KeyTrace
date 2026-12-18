@@ -20,10 +20,14 @@ Move KeyTrace.app to Applications and copy Examples/Classical to a writable fold
 Launch KeyTrace and press Command-O to open Classical/练习数据.keytrace.
 Keep the 录音 folder alongside the data file. Changes are saved to the open archive.
 The globe switches between English and Simplified Chinese.
+Connect a USB MIDI keyboard or press Command-B to set up Bluetooth MIDI.
+Check the input menu for a green dot. Use Appearance to select System, Light or Dark.
 
 将 KeyTrace.app 放入「应用程序」，将 Examples/Classical 整个文件夹复制到可写位置。
 启动琴迹，按 ⌘O 打开 Classical/练习数据.keytrace。请保留同级「录音」目录。
 新数据自动保存到当前存档。点击右上角地球按钮切换语言。
+通过 USB 数据线连接钢琴，或按 ⌘B 配置蓝牙 MIDI。确认输入菜单的绿色圆点后即可练习。
+在「外观」菜单选择跟随系统、白天或黑夜。
 
 https://github.com/Wubeizhongxinghua/KeyTrace
 EOF

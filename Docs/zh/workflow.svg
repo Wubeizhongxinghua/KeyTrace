@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="362" viewBox="0 0 1000 362" role="img" aria-labelledby="title desc" font-family="Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<title id="title">琴迹使用流程</title>
+<desc id="desc">钢琴通过 USB 或蓝牙 MIDI 接入，确认绿色连接指示。弹琴时自动统计，按 Command R 录音和保存，打开录音库回放。</desc>
+<defs>
+<marker id="tip" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0.7 0.7L7 4L0.7 7.3" fill="none" stroke="#60778A" stroke-width="1.7"/></marker>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#4C6576"/><stop offset="1" stop-color="#223649"/></linearGradient>
+<linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#C4D0DA"/><stop offset=".3" stop-color="#F6F9FB"/><stop offset=".92" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C5D1D5"/></linearGradient>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#9EB1BE"/><stop offset=".28" stop-color="#EEF3F6"/><stop offset="1" stop-color="#94A8B7"/></linearGradient>
+<linearGradient id="black" x2="0" y2="1"><stop stop-color="#10212D"/><stop offset=".88" stop-color="#314152"/><stop offset="1" stop-color="#101D26"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1000" height="362" rx="15" fill="#FFFFFF" />
+<g id="stages">
+<text x="24" y="35" text-anchor="start" font-size="17" font-weight="700" fill="#27776D">01</text>
+<text x="58" y="35" text-anchor="start" font-size="21" font-weight="700" fill="#203245">连接钢琴</text>
+<path d="M24 49H336" stroke="#D0DCE1" stroke-width="1.35" fill="none" />
+<text x="368" y="35" text-anchor="start" font-size="17" font-weight="700" fill="#27776D">02</text>
+<text x="402" y="35" text-anchor="start" font-size="21" font-weight="700" fill="#203245">确认输入</text>
+<path d="M368 49H544" stroke="#D0DCE1" stroke-width="1.35" fill="none" />
+<text x="578" y="35" text-anchor="start" font-size="17" font-weight="700" fill="#27776D">03</text>
+<text x="612" y="35" text-anchor="start" font-size="21" font-weight="700" fill="#203245">练习与回放</text>
+<path d="M578 49H976" stroke="#D0DCE1" stroke-width="1.35" fill="none" />
+</g>
+<g id="connections">
+<path d="M166 195 C196 195,182 111,210 111" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M166 195 C196 195,182 276,210 276" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M316 111 C351 111,334 195,382 195" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M316 276 C351 276,334 195,382 195" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M528 195 C568 195,548 125,596 125" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<path d="M528 195 C568 195,548 280,596 280" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+</g>
+<g id="piano">
+<rect x="25" y="211" width="136" height="5" rx="2" fill="#E7EEF1" />
+<rect x="24" y="165" width="138" height="47" rx="4" fill="#162938" />
+<rect x="24" y="163" width="138" height="44" rx="4" fill="url(#case)" />
+<path d="M31 168h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M31 170h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M31 172h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M31 174h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M31 176h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M132 168h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M132 170h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M132 172h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M132 174h22" stroke="#182B39" stroke-width="1" fill="none" />
+<path d="M132 176h22" stroke="#182B39" stroke-width="1" fill="none" />
+<rect x="61" y="172" width="3" height="3" rx="0.6" fill="#BCCBD1" />
+<rect x="66" y="172" width="3" height="3" rx="0.6" fill="#BCCBD1" />
+<rect x="71" y="172" width="3" height="3" rx="0.6" fill="#BCCBD1" />
+<rect x="76" y="172" width="3" height="3" rx="0.6" fill="#BCCBD1" />
+<rect x="85" y="168" width="17" height="8" rx="1.3" fill="#152838" />
+<rect x="87" y="169" width="13" height="5" rx="0.6" fill="#86BDBA" />
+<circle cx="112" cy="172" r="3" fill="#132839"/>
+<circle cx="112" cy="171" r="2" fill="#9EAEB9"/>
+<circle cx="121" cy="172" r="3" fill="#132839"/>
+<circle cx="121" cy="171" r="2" fill="#9EAEB9"/>
+<rect x="30" y="181" width="126" height="1.5" rx="0" fill="#C87B69" />
+<rect x="30" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="36" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="42" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="48" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="54" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="60" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="66" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="72" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="78" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="84" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="90" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="96" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="102" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="108" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="114" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="120" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="126" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="132" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="138" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="144" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="150" y="182" width="5.65" height="25" rx="0.8" fill="url(#ivory)" />
+<rect x="34.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="40.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="52.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="58.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="64.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="76.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="82.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="94.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="100.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="106.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="118.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="124.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="136.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="142.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<rect x="148.15" y="182" width="3.7" height="15" rx="0.7" fill="url(#black)" />
+<text x="93" y="242" text-anchor="middle" font-size="16" font-weight="600" fill="#203245">电钢琴</text>
+</g>
+<g id="usb-midi">
+<path d="M238 109v-6c0-36 51-36 51 0v3" stroke="#475F72" stroke-width="6" fill="none" />
+<path d="M238 107v-5c0-34 51-34 51 0v3" stroke="#8DA9BC" stroke-width="2" fill="none" />
+<rect x="233" y="99" width="10" height="9" rx="2" fill="#526B80" />
+<rect x="227" y="105" width="22" height="19" rx="3" fill="url(#case)" />
+<rect x="232" y="109" width="12" height="1" rx="0.5" fill="#91A8B7" />
+<rect x="284" y="99" width="10" height="9" rx="2" fill="#526B80" />
+<rect x="278" y="105" width="22" height="19" rx="3" fill="url(#case)" />
+<rect x="283" y="109" width="12" height="1" rx="0.5" fill="#91A8B7" />
+<path d="M231 124h14v10l-3 3h-8l-3-3Z" stroke="#647A89" stroke-width="0.9" fill="url(#metal)" />
+<rect x="281" y="124" width="16" height="10" rx="3" fill="url(#metal)" stroke="#6A8292" stroke-width=".8"/>
+<text x="264" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#436F98">USB MIDI</text>
+</g>
+<g id="bluetooth-midi">
+<circle cx="264" cy="269" r="28" fill="#E7F0F6"/>
+<path d="M252 258l23 22-11 9v-40l11 10-23 21" stroke="#436F98" stroke-width="3" fill="none" />
+<path d="M233 260q-4 9 0 18" stroke="#85A8C0" stroke-width="1.7" fill="none" />
+<path d="M227 256q-6 13 0 26" stroke="#85A8C0" stroke-width="1.7" fill="none" />
+<path d="M295 260q4 9 0 18" stroke="#85A8C0" stroke-width="1.7" fill="none" />
+<path d="M301 256q6 13 0 26" stroke="#85A8C0" stroke-width="1.7" fill="none" />
+<text x="264" y="321" text-anchor="middle" font-size="16" font-weight="700" fill="#436F98">蓝牙 MIDI · ⌘B</text>
+</g>
+<g id="midi-input">
+<rect x="391" y="146" width="130" height="84" rx="6" fill="url(#case)" />
+<rect x="395" y="150" width="122" height="76" rx="3" fill="#F0F5F6" />
+<rect x="395" y="150" width="122" height="14" rx="2" fill="#D8E5E8" />
+<circle cx="402" cy="157" r="1.9" fill="#C27D6D"/>
+<circle cx="408" cy="157" r="1.9" fill="#D2AD66"/>
+<circle cx="414" cy="157" r="1.9" fill="#79AD9D"/>
+<rect x="405" y="191.5" width="3.2" height="5" rx="1.5" fill="#79B9A7" />
+<rect x="410" y="187.5" width="3.2" height="13" rx="1.5" fill="#27776D" />
+<rect x="415" y="183.5" width="3.2" height="21" rx="1.5" fill="#27776D" />
+<rect x="420" y="190.0" width="3.2" height="8" rx="1.5" fill="#79B9A7" />
+<rect x="425" y="186.5" width="3.2" height="15" rx="1.5" fill="#27776D" />
+<rect x="430" y="188.5" width="3.2" height="11" rx="1.5" fill="#27776D" />
+<rect x="435" y="180.5" width="3.2" height="27" rx="1.5" fill="#79B9A7" />
+<rect x="440" y="186.0" width="3.2" height="16" rx="1.5" fill="#27776D" />
+<rect x="445" y="190.0" width="3.2" height="8" rx="1.5" fill="#27776D" />
+<rect x="450" y="183.0" width="3.2" height="22" rx="1.5" fill="#79B9A7" />
+<rect x="455" y="176.0" width="3.2" height="36" rx="1.5" fill="#27776D" />
+<rect x="460" y="181.0" width="3.2" height="26" rx="1.5" fill="#27776D" />
+<rect x="465" y="191.0" width="3.2" height="6" rx="1.5" fill="#79B9A7" />
+<rect x="470" y="187.0" width="3.2" height="14" rx="1.5" fill="#27776D" />
+<rect x="475" y="184.0" width="3.2" height="20" rx="1.5" fill="#27776D" />
+<rect x="480" y="188.0" width="3.2" height="12" rx="1.5" fill="#79B9A7" />
+<rect x="485" y="180.0" width="3.2" height="28" rx="1.5" fill="#27776D" />
+<rect x="490" y="184.0" width="3.2" height="20" rx="1.5" fill="#27776D" />
+<rect x="495" y="190.5" width="3.2" height="7" rx="1.5" fill="#79B9A7" />
+<rect x="500" y="188.0" width="3.2" height="12" rx="1.5" fill="#27776D" />
+<rect x="505" y="191.5" width="3.2" height="5" rx="1.5" fill="#27776D" />
+<path d="M381 230h150l-6 5H387Z" stroke="#93A6B1" stroke-width="1" fill="url(#metal)" />
+<rect x="439" y="230" width="34" height="2" rx="1" fill="#788F9F" />
+<path d="M456 124v8h39v24" stroke="#D0DCE1" stroke-width="1.2" fill="none" />
+<circle cx="495" cy="157" r="4" fill="#1F946D"/>
+<text x="456" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#27776D">确认绿色圆点</text>
+<text x="456" y="263" text-anchor="middle" font-size="16" font-weight="600" fill="#203245">选择钢琴端口</text>
+</g>
+<g id="practice">
+<text x="600" y="78" text-anchor="start" font-size="17" font-weight="700" fill="#27776D">自动统计 · 弹下第一个音</text>
+<rect x="612" y="94" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="621" y="94" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="630" y="94" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="639" y="94" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="648" y="94" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="657" y="94" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="666" y="94" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="675" y="94" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="94" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="693" y="94" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="702" y="94" width="7.3" height="7.3" rx="1.3" fill="#2B756B" />
+<rect x="711" y="94" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="720" y="94" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="729" y="94" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="612" y="103" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="621" y="103" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="630" y="103" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="639" y="103" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="648" y="103" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="657" y="103" width="7.3" height="7.3" rx="1.3" fill="#2B756B" />
+<rect x="666" y="103" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="675" y="103" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="103" width="7.3" height="7.3" rx="1.3" fill="#2B756B" />
+<rect x="693" y="103" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="702" y="103" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="711" y="103" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="720" y="103" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="729" y="103" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="612" y="112" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="621" y="112" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="630" y="112" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="639" y="112" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="648" y="112" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="657" y="112" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="666" y="112" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="675" y="112" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="112" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="693" y="112" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="702" y="112" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="711" y="112" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="720" y="112" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="729" y="112" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="612" y="121" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="621" y="121" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="630" y="121" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="639" y="121" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="648" y="121" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="657" y="121" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="666" y="121" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="675" y="121" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="121" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="693" y="121" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="702" y="121" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="711" y="121" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="720" y="121" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="729" y="121" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="612" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="621" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="630" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="639" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="648" y="130" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="657" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="666" y="130" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="675" y="130" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="130" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="693" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="702" y="130" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="711" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="720" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="729" y="130" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="612" y="139" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="621" y="139" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="630" y="139" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="639" y="139" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="648" y="139" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="657" y="139" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="666" y="139" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="675" y="139" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="139" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="693" y="139" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="702" y="139" width="7.3" height="7.3" rx="1.3" fill="#81B9A6" />
+<rect x="711" y="139" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="720" y="139" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="729" y="139" width="7.3" height="7.3" rx="1.3" fill="#478D7E" />
+<rect x="612" y="148" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="621" y="148" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="630" y="148" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="639" y="148" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="648" y="148" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="657" y="148" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="666" y="148" width="7.3" height="7.3" rx="1.3" fill="#3B8B7C" />
+<rect x="675" y="148" width="7.3" height="7.3" rx="1.3" fill="#D3E9E0" />
+<rect x="684" y="148" width="7.3" height="7.3" rx="1.3" fill="#E1EAEB" />
+<rect x="693" y="148" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<rect x="702" y="148" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="711" y="148" width="7.3" height="7.3" rx="1.3" fill="#DAEAE3" />
+<rect x="720" y="148" width="7.3" height="7.3" rx="1.3" fill="#A8CDBE" />
+<rect x="729" y="148" width="7.3" height="7.3" rx="1.3" fill="#66A894" />
+<text x="675" y="181" text-anchor="middle" font-size="16" font-weight="500" fill="#445D70">每日练习时长</text>
+<path d="M770 92v87" stroke="#D0DCE1" stroke-width="1.2" fill="none" stroke-dasharray="3 5"/>
+<rect x="809" y="121" width="4" height="2" rx="1" fill="#D2E4EB" />
+<rect x="808" y="128" width="5.4" height="27" rx="0.8" fill="#D2E4EB" />
+<rect x="815" y="120" width="4" height="3" rx="1" fill="#D2E4EB" />
+<rect x="814" y="128" width="5.4" height="27" rx="0.8" fill="#D2E4EB" />
+<rect x="812" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="821" y="116" width="4" height="7" rx="1" fill="#A7CDDB" />
+<rect x="820" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="818" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="827" y="111" width="4" height="12" rx="1" fill="#83B7CA" />
+<rect x="826" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="833" y="115" width="4" height="8" rx="1" fill="#A7CDDB" />
+<rect x="832" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="830" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="839" y="107" width="4" height="16" rx="1" fill="#83B7CA" />
+<rect x="838" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="836" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="845" y="102" width="4" height="21" rx="1" fill="#549AB4" />
+<rect x="844" y="128" width="5.4" height="27" rx="0.8" fill="#549AB4" />
+<rect x="842" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="851" y="114" width="4" height="9" rx="1" fill="#A7CDDB" />
+<rect x="850" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="857" y="106" width="4" height="17" rx="1" fill="#83B7CA" />
+<rect x="856" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="854" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="863" y="99" width="4" height="24" rx="1" fill="#377B98" />
+<rect x="862" y="128" width="5.4" height="27" rx="0.8" fill="#377B98" />
+<rect x="860" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="869" y="92" width="4" height="31" rx="1" fill="#246180" />
+<rect x="868" y="128" width="5.4" height="27" rx="0.8" fill="#246180" />
+<rect x="875" y="107" width="4" height="16" rx="1" fill="#83B7CA" />
+<rect x="874" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="872" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="881" y="111" width="4" height="12" rx="1" fill="#83B7CA" />
+<rect x="880" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="878" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="887" y="103" width="4" height="20" rx="1" fill="#549AB4" />
+<rect x="886" y="128" width="5.4" height="27" rx="0.8" fill="#549AB4" />
+<rect x="884" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="893" y="94" width="4" height="29" rx="1" fill="#377B98" />
+<rect x="892" y="128" width="5.4" height="27" rx="0.8" fill="#377B98" />
+<rect x="899" y="112" width="4" height="11" rx="1" fill="#A7CDDB" />
+<rect x="898" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="896" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="905" y="115" width="4" height="8" rx="1" fill="#A7CDDB" />
+<rect x="904" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="902" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="911" y="108" width="4" height="15" rx="1" fill="#83B7CA" />
+<rect x="910" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="917" y="117" width="4" height="6" rx="1" fill="#A7CDDB" />
+<rect x="916" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="914" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="923" y="111" width="4" height="12" rx="1" fill="#83B7CA" />
+<rect x="922" y="128" width="5.4" height="27" rx="0.8" fill="#83B7CA" />
+<rect x="920" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="929" y="114" width="4" height="9" rx="1" fill="#A7CDDB" />
+<rect x="928" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="926" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="935" y="118" width="4" height="5" rx="1" fill="#D2E4EB" />
+<rect x="934" y="128" width="5.4" height="27" rx="0.8" fill="#D2E4EB" />
+<rect x="941" y="115" width="4" height="8" rx="1" fill="#A7CDDB" />
+<rect x="940" y="128" width="5.4" height="27" rx="0.8" fill="#A7CDDB" />
+<rect x="938" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<rect x="947" y="120" width="4" height="3" rx="1" fill="#D2E4EB" />
+<rect x="946" y="128" width="5.4" height="27" rx="0.8" fill="#D2E4EB" />
+<rect x="944" y="128" width="3.4" height="16" rx="0.7" fill="#243D50" />
+<text x="880" y="181" text-anchor="middle" font-size="16" font-weight="500" fill="#445D70">击键次数与力度</text>
+</g>
+<g id="recording">
+<path d="M578 202H976" stroke="#D0DCE1" stroke-width="1.2" fill="none" />
+<text x="600" y="231" text-anchor="start" font-size="17" font-weight="700" fill="#A95340">录音室 · 按需录音</text>
+<rect x="612" y="257" width="126" height="46" rx="7" fill="#FBF1ED" />
+<circle cx="633" cy="280" r="11" fill="#FFF"/>
+<circle cx="633" cy="280" r="8" fill="#B45C50"/>
+<rect x="651.0" y="277.5" width="2.7" height="5" rx="1.25" fill="#B66553" />
+<rect x="655.2" y="274.5" width="2.7" height="11" rx="1.25" fill="#B66553" />
+<rect x="659.4" y="268.5" width="2.7" height="23" rx="1.25" fill="#B66553" />
+<rect x="663.6" y="274.0" width="2.7" height="12" rx="1.25" fill="#B66553" />
+<rect x="667.8" y="272.0" width="2.7" height="16" rx="1.25" fill="#B66553" />
+<rect x="672.0" y="275.5" width="2.7" height="9" rx="1.25" fill="#B66553" />
+<rect x="676.2" y="266.5" width="2.7" height="27" rx="1.25" fill="#B66553" />
+<rect x="680.4" y="270.5" width="2.7" height="19" rx="1.25" fill="#B66553" />
+<rect x="684.6" y="276.0" width="2.7" height="8" rx="1.25" fill="#B66553" />
+<rect x="688.8" y="272.0" width="2.7" height="16" rx="1.25" fill="#B66553" />
+<rect x="693.0" y="270.0" width="2.7" height="20" rx="1.25" fill="#B66553" />
+<rect x="697.2" y="274.0" width="2.7" height="12" rx="1.25" fill="#B66553" />
+<rect x="701.4" y="268.5" width="2.7" height="23" rx="1.25" fill="#B66553" />
+<rect x="705.6" y="265.0" width="2.7" height="30" rx="1.25" fill="#B66553" />
+<rect x="709.8" y="276.5" width="2.7" height="7" rx="1.25" fill="#B66553" />
+<rect x="714.0" y="274.0" width="2.7" height="12" rx="1.25" fill="#B66553" />
+<rect x="718.2" y="271.5" width="2.7" height="17" rx="1.25" fill="#B66553" />
+<rect x="722.4" y="275.5" width="2.7" height="9" rx="1.25" fill="#B66553" />
+<rect x="726.6" y="277.0" width="2.7" height="6" rx="1.25" fill="#B66553" />
+<path d="M752 280H792" stroke="#60778A" stroke-width="1.8" fill="none" marker-end="url(#tip)"/>
+<text x="675" y="333" text-anchor="middle" font-size="16" font-weight="500" fill="#445D70">⌘R 开始 / ⌘R 保存</text>
+<rect x="812" y="250" width="135" height="60" rx="6" fill="#EDF3F6" />
+<circle cx="827" cy="262" r="6.5" fill="#27776D"/>
+<path d="M825 259v6l5-3Z" stroke="none" stroke-width="0" fill="#FFF" />
+<rect x="842" y="259" width="59" height="5" rx="2.5" fill="#608198" />
+<rect x="920" y="259.0" width="2.6" height="6" rx="1.2" fill="#27776D" />
+<rect x="924" y="256.5" width="2.6" height="11" rx="1.2" fill="#27776D" />
+<rect x="928" y="258.0" width="2.6" height="8" rx="1.2" fill="#27776D" />
+<rect x="932" y="260.0" width="2.6" height="4" rx="1.2" fill="#27776D" />
+<circle cx="827" cy="280" r="6.5" fill="#A5B9C6"/>
+<path d="M825 277v6l5-3Z" stroke="none" stroke-width="0" fill="#FFF" />
+<rect x="842" y="277" width="47" height="5" rx="2.5" fill="#B5C7D0" />
+<rect x="920" y="274.5" width="2.6" height="11" rx="1.2" fill="#A5B9C6" />
+<rect x="924" y="276.0" width="2.6" height="8" rx="1.2" fill="#A5B9C6" />
+<rect x="928" y="278.0" width="2.6" height="4" rx="1.2" fill="#A5B9C6" />
+<rect x="932" y="277.0" width="2.6" height="6" rx="1.2" fill="#A5B9C6" />
+<circle cx="827" cy="298" r="6.5" fill="#A5B9C6"/>
+<path d="M825 295v6l5-3Z" stroke="none" stroke-width="0" fill="#FFF" />
+<rect x="842" y="295" width="65" height="5" rx="2.5" fill="#B5C7D0" />
+<rect x="920" y="294.0" width="2.6" height="8" rx="1.2" fill="#A5B9C6" />
+<rect x="924" y="296.0" width="2.6" height="4" rx="1.2" fill="#A5B9C6" />
+<rect x="928" y="295.0" width="2.6" height="6" rx="1.2" fill="#A5B9C6" />
+<rect x="932" y="292.5" width="2.6" height="11" rx="1.2" fill="#A5B9C6" />
+<text x="880" y="333" text-anchor="middle" font-size="16" font-weight="500" fill="#445D70">录音库 · 回放</text>
+</g>
+</svg>

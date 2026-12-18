@@ -133,6 +133,8 @@ enum RollStyle:Int, CaseIterable {
         return details[rawValue]
     }
     var paper:Bool { self == .ink }
+    // Controls over the roll follow its backdrop, even on paper in a dark window.
+    var accent:Color { VelocityPalette.rgb(paper ? 0x08796C : 0x8DE2DF) }
     var text:Color { paper ? Color(white:0.12) : .white }
     var background:[Color] {
         let colors:[Int]

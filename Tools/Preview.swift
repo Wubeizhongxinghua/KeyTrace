@@ -3,11 +3,12 @@ import SwiftUI
 @main struct Preview {
     @MainActor static func main() throws {
         UIStrings.english=CommandLine.arguments.contains("--en")
-        let folder=UIStrings.english ? "Preview/en/":"Preview/"
+        let dark=CommandLine.arguments.contains("--dark")
+        let folder="Preview/"+(dark ? "dark/":"")+(UIStrings.english ? "en/":"")
         try FileManager.default.createDirectory(atPath:folder,withIntermediateDirectories:true)
         let app=NSApplication.shared
         app.setActivationPolicy(.prohibited)
-        app.appearance=NSAppearance(named:.aqua)
+        (dark ? AppAppearance.dark:AppAppearance.light).apply()
         let base=FileManager.default.temporaryDirectory.appendingPathComponent("KeyTracePreview-"+UUID().uuidString)
         defer { try? FileManager.default.removeItem(at:base) }
         let session=Session(directory:base.appendingPathComponent(tr("我的练习","My Practice")),isolated:true)
@@ -33,6 +34,7 @@ import SwiftUI
             let sample=base.appendingPathComponent(tr("古典曲目示例","Classical piano collection"))
             try FileManager.default.copyItem(at:URL(fileURLWithPath:"Examples/Classical"),to:sample)
             try session.openArchive(sample)
+            if let latest=session.days.keys.max() { session.today=latest }
             for (w,h) in [(540,460),(640,790),(750,560),(785,800),(935,580),(1170,860),(1800,1140)] {
                 session.goLive()
                 session.page = .overview
@@ -83,7 +85,7 @@ import SwiftUI
         session.page = .library
         try capture("Library",1060,680)
         let panel=EffectPanel(style:.constant(0),strength:.constant(0.8))
-        let fx=ImageRenderer(content:panel)
+        let fx=ImageRenderer(content:panel.environment(\.colorScheme,dark ? .dark:.light))
         fx.scale=2
         if let cg=fx.cgImage {
             let image=NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])!
